@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meus Cursos — Python, HTML, CSS, JavaScript e Java</title>
+<title>Meus Cursos — Python, HTML, CSS, JavaScript, Java e Curso Snake</title>
 <style>
 
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
@@ -519,10 +519,102 @@
   .course-app[data-course="java"] .out{ display:none; }
   .course-app[data-course="java"] .out.shown{ display:block; animation: outFade .3s ease; }
 
+  /* Snake: saída escondida até clicar em executar (mesmo padrão do Java) */
+  .course-app[data-course="snake"] .out{ display:none; }
+  .course-app[data-course="snake"] .out.shown{ display:block; animation: outFade .3s ease; }
+
+  /* ===== Minigames do Curso Snake (mesmo visual do quiz) ===== */
+  .minigame{ max-width: 640px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 22px 24px; margin-top: 26px; }
+  .minigame .mg-title{ font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--blue-bright); margin-bottom: 12px; }
+  .minigame p.mg-text{ font-size: 15px; color: var(--text); margin-bottom: 14px; }
+  .minigame .mg-opts{ display: flex; flex-direction: column; gap: 8px; counter-reset: mgletter; }
+  .minigame .mg-opt{ position: relative; text-align: left; background: var(--panel-2); border: 1px solid var(--line); color: var(--text); padding: 11px 14px 11px 46px; border-radius: var(--radius); cursor: pointer; font-size: 14px; transition: border-color .12s ease, transform .08s ease; counter-increment: mgletter; }
+  .minigame .mg-opt::before{
+    content: counter(mgletter, upper-alpha); position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 22px; height: 22px; border-radius: 50%; background: var(--panel-3); color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; transition: background .12s ease, color .12s ease;
+  }
+  .minigame .mg-opt:hover{ border-color: var(--blue-bright); transform: translateX(1px); }
+  .minigame .mg-opt:hover::before{ color: var(--blue-bright); }
+  .minigame .mg-opt.correct{ border-color: var(--green); background: rgba(126,198,153,0.12); color: var(--green); }
+  .minigame .mg-opt.correct::before{ background: var(--green); color: #0b0d12; content: "✓"; }
+  .minigame .mg-opt.wrong{ border-color: var(--red); background: rgba(224,122,122,0.12); color: var(--red); }
+  .minigame .mg-opt.wrong::before{ background: var(--red); color: #0b0d12; content: "✕"; }
+  .minigame .mg-opt.picked{ border-color: var(--blue-bright); }
+  .minigame .mg-opt.picked::before{ content: attr(data-picked); background: var(--blue-bright); color: #0b0d12; }
+  .minigame .mg-feedback{ margin-top: 12px; font-size: 13.5px; color: var(--muted); display:none; }
+  .minigame .mg-feedback.show{ display:block; }
+  /* explicação da resposta certa no quiz (data-explain) */
+  .quiz .feedback .q-explain{ display: block; margin-top: 6px; color: var(--text); }
+  /* links "Aprofunde-se" dentro dos callouts */
+  .callout a{ color: var(--blue-bright); }
+
+  /* ===== Lição do Dia / Avaliações / Q&A (app próprio, mesmo visual) ===== */
+  .course-app[data-course="licao-dia"] .out{ display:none; }
+  .course-app[data-course="licao-dia"] .out.shown{ display:block; animation: outFade .3s ease; }
+  .daily-card{ max-width: 640px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 22px 24px; margin-top: 26px; }
+  .daily-card .dc-date{ font-family:'JetBrains Mono',monospace; font-size: 12px; color: var(--muted); }
+  .daily-card .dc-type{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size: 11.5px; color: var(--yellow); background: rgba(255,212,59,0.10); border: 1px solid rgba(255,212,59,0.35); border-radius: 4px; padding: 3px 8px; margin: 10px 0 8px 0; }
+  .daily-card h3{ font-size: 20px; margin-bottom: 8px; }
+  .daily-card p{ font-size: 15px; }
+  .daily-card .ld-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 16px; }
+  .daily-card .startbtn{ margin-top: 0; }
+  .ld-status{ font-size: 13.5px; color: var(--muted); margin-top: 12px; min-height: 20px; }
+  .ld-status.ok{ color: var(--green); }
+  .ld-status.warn{ color: var(--yellow-soft); }
+  .ld-done-tag{ display:none; font-family:'JetBrains Mono',monospace; font-size: 11.5px; color: var(--green); background: rgba(126,198,153,0.12); border: 1px solid rgba(126,198,153,0.4); border-radius: 4px; padding: 3px 8px; margin-left: 8px; }
+  .ld-done-tag.show{ display:inline-block; }
+  .eval-form{ max-width: 640px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 22px 24px; margin-top: 26px; }
+  .eval-form label{ display:block; font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+  .eval-form label:first-child{ margin-top: 0; }
+  .eval-form select, .eval-form textarea, .qa-ask textarea{
+    width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
+    color: var(--text); padding: 9px 10px; font-size: 14px; font-family: inherit; margin-top: 6px;
+  }
+  .eval-form select:focus, .eval-form textarea:focus, .qa-ask textarea:focus{ outline: none; border-color: var(--blue-bright); }
+  .eval-form textarea, .qa-ask textarea{ min-height: 74px; resize: vertical; line-height: 1.5; }
+  .diff-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 6px; }
+  .diff-btn{
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); color: var(--text);
+    font-size: 13.5px; padding: 8px 14px; cursor: pointer; transition: border-color .12s ease, color .12s ease;
+  }
+  .diff-btn:hover{ border-color: var(--blue-bright); }
+  .diff-btn.sel-facil{ border-color: var(--green); color: var(--green); }
+  .diff-btn.sel-medio{ border-color: var(--yellow); color: var(--yellow); }
+  .diff-btn.sel-dificil{ border-color: var(--red); color: var(--red); }
+  .eval-item{ max-width: 640px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-top: 10px; }
+  .eval-item .ei-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size: 14px; }
+  .eval-item .ei-head b{ font-family:'Space Grotesk',sans-serif; }
+  .eval-item .ei-meta{ font-family:'JetBrains Mono',monospace; font-size: 11px; color: var(--muted); }
+  .eval-item .ei-comment{ font-size: 14px; margin: 6px 0 0 0; }
+  .eval-item .ei-actions{ margin-top: 8px; display:flex; gap:10px; }
+  .eval-badge{ font-family:'JetBrains Mono',monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid; }
+  .eval-badge.facil{ color: var(--green); border-color: rgba(126,198,153,0.45); background: rgba(126,198,153,0.10); }
+  .eval-badge.medio{ color: var(--yellow); border-color: rgba(255,212,59,0.45); background: rgba(255,212,59,0.10); }
+  .eval-badge.dificil{ color: var(--red); border-color: rgba(232,131,122,0.45); background: rgba(232,131,122,0.10); }
+  .mini-link{ background:none; border:none; color: var(--blue-bright); font-size: 12.5px; cursor:pointer; padding:0; font-family:'JetBrains Mono',monospace; }
+  .mini-link:hover{ text-decoration: underline; }
+  .mini-link.danger{ color: var(--red); }
+  .eval-summary{ max-width: 640px; font-size: 13.5px; color: var(--muted); margin-top: 18px; }
+  .faq-item{ max-width: 640px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; margin-top: 10px; }
+  .faq-item summary{ cursor:pointer; padding: 14px 16px; font-weight: 600; font-family:'Space Grotesk',sans-serif; font-size: 15px; list-style: none; }
+  .faq-item summary::-webkit-details-marker{ display:none; }
+  .faq-item summary::before{ content:'▸ '; color: var(--yellow); }
+  .faq-item[open] summary::before{ content:'▾ '; }
+  .faq-item[open] summary{ color: var(--yellow); }
+  .faq-item p{ padding: 0 16px 14px 16px; margin: 0; font-size: 14.5px; }
+  .qa-ask{ max-width: 640px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 22px 24px; margin-top: 26px; }
+  .qa-ask h3{ font-size: 17px; margin-bottom: 6px; }
+  .qa-ask p{ font-size: 14px; color: var(--muted); }
+  .qa-item{ max-width: 640px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-top: 10px; }
+  .qa-item p{ font-size: 14px; margin: 0; }
+  .qa-item .ei-meta{ font-family:'JetBrains Mono',monospace; font-size: 11px; color: var(--muted); display:block; margin-top: 6px; }
+
 </style>
 </head>
 <body>
-<div class="course-switcher"><div class="cs-inner"><span class="cs-label">cursos:</span><button class="cs-item active" data-course-btn="python" type="button">🐍 Python</button><button class="cs-item" data-course-btn="html" type="button">&lt;/&gt; HTML</button><button class="cs-item" data-course-btn="css" type="button">{ } CSS</button><button class="cs-item" data-course-btn="js" type="button">⚡ JavaScript</button><button class="cs-item" data-course-btn="java" type="button">☕ Java</button></div></div>
+<div class="course-switcher"><div class="cs-inner"><span class="cs-label">cursos:</span><button class="cs-item active" data-course-btn="python" type="button">🐍 Python</button><button class="cs-item" data-course-btn="html" type="button">&lt;/&gt; HTML</button><button class="cs-item" data-course-btn="css" type="button">{ } CSS</button><button class="cs-item" data-course-btn="js" type="button">⚡ JavaScript</button><button class="cs-item" data-course-btn="java" type="button">☕ Java</button><button class="cs-item" data-course-btn="snake" type="button">🐍 Curso Snake</button><button class="cs-item" data-course-btn="licao-dia" type="button">📅 Lição do Dia</button></div></div>
 <div class="course-app active" data-course="python" id="app-python">
 <div class="scrollbar" id="scrollbar"></div>
 <div class="topbar">
@@ -10294,6 +10386,1046 @@ public class Principal {
 </div>
 
 </div>
+<div class="course-app" data-course="snake" id="app-snake">
+<div class="scrollbar" id="scrollbar"></div>
+<div class="topbar">
+<span class="tmark">🐍 curso_snake</span>
+<div class="tbtns">
+<button aria-label="Buscar" class="iconbtn" id="paletteBtnMobile">⌕</button>
+<button aria-label="Abrir menu" class="iconbtn" id="hamburger">☰</button>
+</div>
+</div>
+<div class="overlay" id="overlay"></div>
+<div class="shell">
+<nav class="side" id="sidenav">
+<div class="side-head">
+<div class="side-head-row">
+<div class="ringwrap">
+<svg height="44" viewbox="0 0 44 44" width="44">
+<defs>
+<linearGradient id="ringGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="var(--blue-bright)"></stop>
+<stop offset="100%" stop-color="var(--yellow)"></stop>
+</linearGradient>
+</defs>
+<circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+<circle class="ring-fg" cx="22" cy="22" id="ringFg" r="18" stroke-dasharray="113" stroke-dashoffset="113"></circle>
+</svg>
+<div class="ring-pct" id="ringPct">0%</div>
+</div>
+<div class="brand">
+<span class="mark">🐍 aprenda jogando</span>
+<h1>Curso Snake</h1>
+<p>8 lições · aprenda programação com o jogo</p>
+</div>
+</div>
+<div class="quickrow">
+<button class="qbtn" id="paletteBtn">⌕ buscar <span class="kbd">⌘K</span></button>
+<button class="qbtn" id="favBtn">★ favoritos</button>
+</div>
+<div class="quickrow">
+<button class="qbtn" id="themeBtn" title="Alternar tema claro/escuro">🌓 tema</button>
+<button class="qbtn fontbtn" id="fontDecBtn" title="Diminuir fonte">A-</button>
+<button class="qbtn fontbtn" id="fontIncBtn" title="Aumentar fonte">A+</button>
+</div>
+<div class="statusline">
+<span><b id="levelVal">1</b> · <span id="xpVal">0 XP</span></span>
+<span class="sl-streak sl-zero" id="streakVal">🔥 0d</span>
+</div>
+<div class="xpbar"><div class="xpbar-fill" id="xpBarFill"></div></div>
+</div>
+<div class="searchwrap">
+<input class="searchbox" id="searchbox" placeholder="Filtrar lições..." type="text"/>
+</div>
+<div class="navscroll" id="navscroll">
+<div class="navgroup" data-group="fundamentos">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">FUNDAMENTOS</span><span class="gcount">0/2</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="snake-licao-1" href="#snake-licao-1"><span class="idx">00</span><span class="lbl">Variáveis — a cobrinha e a maçã</span><span class="check">✓</span><span class="star" data-star="snake-licao-1">★</span></a><a class="navlink" data-target="snake-licao-2" href="#snake-licao-2"><span class="idx">01</span><span class="lbl">Condicionais — decidir para onde ir</span><span class="check">✓</span><span class="star" data-star="snake-licao-2">★</span></a>
+</div>
+</div>
+<div class="navgroup" data-group="controle">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">CONTROLE DE FLUXO</span><span class="gcount">0/2</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="snake-licao-3" href="#snake-licao-3"><span class="idx">02</span><span class="lbl">Laços de repetição — o corpo que segue a cabeça</span><span class="check">✓</span><span class="star" data-star="snake-licao-3">★</span></a><a class="navlink" data-target="snake-licao-6" href="#snake-licao-6"><span class="idx">05</span><span class="lbl">Colisão e fim de jogo — detectar o erro</span><span class="check">✓</span><span class="star" data-star="snake-licao-6">★</span></a>
+</div>
+</div>
+<div class="navgroup" data-group="estruturas">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">ESTRUTURAS DE DADOS</span><span class="gcount">0/1</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="snake-licao-4" href="#snake-licao-4"><span class="idx">03</span><span class="lbl">Listas — o corpo da cobrinha</span><span class="check">✓</span><span class="star" data-star="snake-licao-4">★</span></a>
+</div>
+</div>
+<div class="navgroup" data-group="organizando">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">ORGANIZANDO CÓDIGO</span><span class="gcount">0/1</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="snake-licao-5" href="#snake-licao-5"><span class="idx">04</span><span class="lbl">Funções — mover, comer, crescer</span><span class="check">✓</span><span class="star" data-star="snake-licao-5">★</span></a>
+</div>
+</div>
+<div class="navgroup" data-group="pratica">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">NA PRÁTICA</span><span class="gcount">0/2</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="snake-licao-7" href="#snake-licao-7"><span class="idx">06</span><span class="lbl">Pontuação e níveis — XP e progresso</span><span class="check">✓</span><span class="star" data-star="snake-licao-7">★</span></a><a class="navlink" data-target="snake-licao-8" href="#snake-licao-8"><span class="idx">07</span><span class="lbl">Projeto final — monte o jogo</span><span class="check">✓</span><span class="star" data-star="snake-licao-8">★</span></a>
+</div>
+</div>
+</div>
+<div class="side-foot">
+<div class="quickrow" style="margin-top:0;">
+<button class="qbtn" id="achBtn">🏆 conquistas</button>
+<button class="qbtn" id="statsBtn">📊 estatísticas</button>
+</div>
+<button class="continue-btn" id="continueBtn">
+<span class="cb-lbl">CONTINUAR DE ONDE PAROU</span>
+<span class="cb-chap" id="continueChap">—</span>
+</button>
+</div>
+</nav>
+<main>
+<div class="crumbbar" id="crumbbar">
+<span class="cg" id="crumbGroup">Início</span><span class="sep">/</span><span class="cc" id="crumbChap">visão geral</span>
+</div>
+<div class="hero" id="snake-topo">
+<div class="hero-inner">
+<span class="kicker">guia interativo, 8 lições</span>
+<h1>Aprenda programação com o código do próprio Snake, lição a lição.</h1>
+<p class="lead">Um programa é uma sequência de instruções que o computador segue, uma por uma — e o Snake é um programa. Cada lição abre o capô do jogo e mostra uma peça funcionando: exemplo de código em JavaScript com botão "Executar" que revela a saída esperada, minigame ou desafio prático e um teste rápido de 2 perguntas. Use <span class="kbd" style="font-family:'JetBrains Mono',monospace;background:var(--panel-3);border:1px solid var(--line);border-radius:3px;padding:1px 5px;font-size:12px;">⌘K</span> a qualquer momento para pular direto para uma lição.</p>
+<a class="startbtn" href="#snake-licao-1" id="startBtn">Começar pela lição 00 →</a>
+<button class="paletteopen" id="paletteBtnHero">Ir para uma lição <span class="kbd">⌘K</span></button>
+<div class="progress-wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label">
+<span id="progressLabel">0 de 8 lições concluídas</span>
+<button class="reset" id="resetBtn">reiniciar progresso</button>
+</div>
+</div>
+<div class="callout" style="margin-top:22px;max-width:520px;"><b>Sobre a execução:</b> os exemplos são trechos do código do jogo Snake (JavaScript). O botão "▶ executar" revela a saída esperada — tente prever o resultado antes de clicar. Trechos que usam funções do jogo (como moverCobra()) só rodam dentro do jogo: aqui, o importante é entender o que cada linha faz.</div>
+</div>
+<div class="hero-term" aria-hidden="true">
+<div class="modal-termbar">
+<span class="modal-dots"><span></span><span></span><span></span></span>
+<span class="modal-path">snake.js</span>
+</div>
+<pre><span class="ht-line">let pontos = 0;</span>
+<span class="ht-line">let cobra = [{ x: 5, y: 5 }];</span>
+<span class="ht-line">&nbsp;</span>
+<span class="ht-line">pontos = pontos + 10; // 🍎</span>
+<span class="ht-line"><span class="ht-out">Pontos: 10</span><span class="ht-cursor"></span></span></pre>
+</div>
+</div>
+
+<!-- 00 VARIÁVEIS -->
+<section class="topic" data-group="Fundamentos" data-title="Variáveis — a cobrinha e a maçã" id="snake-licao-1">
+<div class="topic-head"><span class="topic-num">00</span><h2>Variáveis — a cobrinha e a maçã</h2><button class="topic-star" data-star-target="snake-licao-1">★</button></div>
+<p class="dek">Guarde valores com nomes: pontos, vidas e a posição da cobra.</p>
+<p>Uma <b>variável</b> é uma caixinha com nome onde o programa guarda um valor — e o valor pode mudar durante o jogo. O placar é uma variável: começa em 0 e aumenta toda vez que a cobra come uma maçã.</p>
+<p>A cobra também é guardada numa variável, e a posição dela é outro valor que muda o tempo todo. Sem variáveis, o jogo não lembraria de nada: nem quantos pontos você fez, nem onde a cobra está.</p>
+<div class="codeblock" data-cbid="snake-cb1">
+<div class="cb-top"><span class="cb-title">variaveis.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">let pontos = 0;
+let cobra = [{ x: 5, y: 5 }];
+
+pontos = pontos + 10;
+console.log("Pontos: " + pontos);</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Pontos: 10</div>
+<div class="callout"><b>Dica:</b> o nome da variável não muda, só o valor dentro dela: <code>pontos</code> continua se chamando <code>pontos</code> do começo ao fim da partida.</div>
+<div class="callout"><b>Tipos:</b> <code>pontos</code> é um número, o nome do jogo é um texto (string) e <code>cobra</code> é uma lista de posições. Cada valor tem um tipo, e o tipo diz o que dá para fazer com ele.</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="variaveis" data-curso-link="python">Python · Variáveis e tipos</a> · <a href="#" data-capitulo="variaveis" data-curso-link="js">JavaScript · Variáveis e tipos de dados</a></div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-1">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="Variável é um nome com um valor que pode mudar. pontos começa em 0 e cresce a cada maçã." data-qindex="0">
+<p class="q">O que uma variável guarda?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Um valor com um nome, que pode mudar</button>
+<button class="opt" data-correct="false">Só o desenho da tela</button>
+<button class="opt" data-correct="false">O nome do jogador, para sempre</button>
+</div>
+<button class="hint-btn" data-hint="O placar muda durante a partida — e mesmo assim continua sendo pontos." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="pontos começa em 0; 0 + 10 = 10. Cada maçã soma 10 ao placar." data-qindex="1" hidden>
+<p class="q">No exemplo, quanto vale "pontos" depois de comer 1 maçã?</p>
+<div class="opts">
+<button class="opt" data-correct="false">0</button>
+<button class="opt" data-correct="false">1</button>
+<button class="opt" data-correct="true">10</button>
+</div>
+<button class="hint-btn" data-hint="Olhe a linha pontos = pontos + 10 e a saída do exemplo." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">Se cada maçã vale 10 pontos, quantos pontos você tem depois de comer 3 maçãs? Escreva a conta como o programa faria: pontos = 0 + 10 + 10 + 10.</p>
+<div class="codeblock" data-cbid="snake-challenge-1">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// escreva sua conta abaixo
+let pontos = 0;
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>let pontos = 0;
+pontos = pontos + 10 + 10 + 10;
+console.log("Pontos: " + pontos); // 30</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> variáveis guardam os valores que mudam no jogo: o placar, a posição da cobra, a direção. Sem elas, o jogo não lembraria de nada entre um passo e outro — cada partida começaria do zero a cada instante.</div>
+<label class="marker-done"><input data-mark="snake-licao-1" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="next" href="#snake-licao-2"><span class="lbl2">PRÓXIMO</span>01 · Condicionais — decidir para onde ir →</a></div>
+</section>
+
+<!-- 01 CONDICIONAIS -->
+<section class="topic" data-group="Controle de fluxo" data-title="Condicionais — decidir para onde ir" id="snake-licao-2">
+<div class="topic-head"><span class="topic-num">01</span><h2>Condicionais — decidir para onde ir</h2><button class="topic-star" data-star-target="snake-licao-2">★</button></div>
+<p class="dek">O jogo decide o tempo todo: "se apertar para cima, vire para cima".</p>
+<p>Uma <b>condicional</b> é uma decisão: <b>se</b> uma condição for verdadeira, faça uma coisa; <b>senão</b>, faça outra. Toda vez que você aperta uma tecla, o Snake decide para onde virar — e ele também decide o que NÃO fazer: a cobra nunca pode virar 180° e morder o próprio pescoço.</p>
+<p>Experimente no minigame abaixo: a maçã está acima da cobra e o corpo dela está logo abaixo. Para onde ela deve ir?</p>
+<div class="codeblock" data-cbid="snake-cb2">
+<div class="cb-top"><span class="cb-title">condicionais.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">if (tecla === "ArrowUp") {
+    direcao = "cima";
+} else if (tecla === "ArrowDown") {
+    direcao = "baixo";
+} else {
+    // outra tecla: a cobra segue reto
+}</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Tecla "ArrowUp" → direcao = "cima"</div>
+<div class="callout"><b>Dica:</b> o <code>else if</code> testa uma segunda condição só quando a primeira é falsa — e o <code>else</code> final vale para todo o resto.</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="condicionais" data-curso-link="python">Python · Condicionais</a> · <a href="#" data-capitulo="condicionais" data-curso-link="js">JavaScript · Condicionais</a></div>
+<div class="minigame" data-mg="mg-direcao" data-mg-type="direcao">
+<div class="mg-title">🎮 MINIGAME · DECIDA A DIREÇÃO</div>
+<p class="mg-text">A maçã está acima da cabeça da cobra e o corpo dela está logo abaixo. Toque na direção certa para comer a maçã sem bater em nada.</p>
+<div class="mg-opts">
+<button class="mg-opt" data-mg-dir="cima" type="button">↑ cima</button>
+<button class="mg-opt" data-mg-dir="baixo" type="button">↓ baixo</button>
+<button class="mg-opt" data-mg-dir="esquerda" type="button">← esquerda</button>
+<button class="mg-opt" data-mg-dir="direita" type="button">→ direita</button>
+</div>
+<p class="mg-feedback"></p>
+</div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-2">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="O if testa a condição e só executa o bloco quando ela é verdadeira." data-qindex="0">
+<p class="q">O que o "if" faz no código do jogo?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Decide o que fazer quando uma condição é verdadeira</button>
+<button class="opt" data-correct="false">Repete o jogo para sempre</button>
+<button class="opt" data-correct="false">Desenha a cobra na tela</button>
+</div>
+<button class="hint-btn" data-hint="Ele testa uma condição — como a tecla apertada — e escolhe o que executar." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="Virar 180° colocaria a cabeça sobre o próprio corpo: colisão imediata. Por isso o jogo bloqueia." data-qindex="1" hidden>
+<p class="q">Por que a cobra não pode virar 180° de uma vez?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Porque ela bateria no próprio corpo no passo seguinte</button>
+<button class="opt" data-correct="false">Porque o jogo não tem a tecla de ré</button>
+<button class="opt" data-correct="false">Porque a maçã some da tela</button>
+</div>
+<button class="hint-btn" data-hint="Imagine a cabeça virando para trás, direto para onde está o pescoço." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">Pense: por que o jogo impede a cobra de virar 180° de uma vez? O que aconteceria no primeiro passo depois da virada?</p>
+<div class="codeblock" data-cbid="snake-challenge-2">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// o que aconteceria se a cobra virasse 180°?
+// escreva sua resposta como comentário
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>// A cabeça viraria direto para o pescoço:
+// o primeiro passo já seria uma colisão
+// com o próprio corpo. Por isso o jogo
+// bloqueia a virada de 180°.</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> o <code>if</code> decide o que o jogo faz em cada situação: virar, seguir reto ou bloquear uma virada perigosa. Quase toda decisão do Snake passa por uma condicional.</div>
+<label class="marker-done"><input data-mark="snake-licao-2" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="prev" href="#snake-licao-1"><span class="lbl2">ANTERIOR</span>← 00 · Variáveis — a cobrinha e a maçã</a><a class="next" href="#snake-licao-3"><span class="lbl2">PRÓXIMO</span>02 · Laços de repetição — o corpo que segue a cabeça →</a></div>
+</section>
+
+<!-- 02 LAÇOS -->
+<section class="topic" data-group="Controle de fluxo" data-title="Laços de repetição — o corpo que segue a cabeça" id="snake-licao-3">
+<div class="topic-head"><span class="topic-num">02</span><h2>Laços de repetição — o corpo que segue a cabeça</h2><button class="topic-star" data-star-target="snake-licao-3">★</button></div>
+<p class="dek">Um laço repete a mesma rotina: mover, verificar, desenhar.</p>
+<p>Um <b>laço</b> (loop) repete um bloco de código várias vezes sem você precisar escrevê-lo de novo. O coração do Snake é um laço: a cada fração de segundo, o jogo <b>move</b> a cobra, <b>verifica</b> se ela comeu a maçã ou bateu em algo e <b>desenha</b> tudo de novo.</p>
+<p>É esse laço que faz o jogo parecer vivo. Sem ele, a cobra andaria um passo só e pararia para sempre.</p>
+<div class="codeblock" data-cbid="snake-cb3">
+<div class="cb-top"><span class="cb-title">laco.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// a cada 120 milissegundos, o jogo repete:
+setInterval(function () {
+    moverCobra();
+    verificarColisao();
+    desenhar();
+}, 120);</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Passo 1: a cobra andou
+Passo 2: a cobra andou
+Passo 3: a cobra andou
+... (repete até o fim da partida)</div>
+<div class="callout"><b>Aprofundando:</b> além do <code>setInterval</code>, existem os laços <code>for</code> e <code>while</code>: o <code>for</code> repete um número certo de vezes e o <code>while</code> repete enquanto uma condição for verdadeira. O jogo usa o intervalo porque precisa repetir para sempre, até o fim da partida.</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="loops" data-curso-link="python">Python · Laços de repetição</a> · <a href="#" data-capitulo="loops" data-curso-link="js">JavaScript · Laços de repetição</a></div>
+<h3 class="extra-h3">Mais um exemplo</h3>
+<div class="codeblock" data-cbid="snake-extra-3">
+<div class="cb-top"><span class="cb-title">contando_passos.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// o mesmo movimento, contado com for:
+for (let passo = 1; passo &lt;= 3; passo++) {
+    console.log("Passo " + passo + ": a cobra andou");
+}</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Passo 1: a cobra andou
+Passo 2: a cobra andou
+Passo 3: a cobra andou</div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-3">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="O laço repete a rotina do jogo — mover, verificar, desenhar — até a partida terminar." data-qindex="0">
+<p class="q">Para que serve o laço principal do Snake?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Repetir mover → verificar → desenhar, várias vezes por segundo</button>
+<button class="opt" data-correct="false">Sortear a posição da maçã uma única vez</button>
+<button class="opt" data-correct="false">Salvar o recorde no ranking</button>
+</div>
+<button class="hint-btn" data-hint="É ele que faz a cobra andar sem parar." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="120 é o intervalo em milissegundos: quanto menor, mais rápido o jogo; quanto maior, mais devagar." data-qindex="1" hidden>
+<p class="q">O que o número 120 faz no exemplo?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Diz quantos milissegundos esperar entre cada repetição</button>
+<button class="opt" data-correct="false">Diz quantas maçãs aparecem no mapa</button>
+<button class="opt" data-correct="false">Diz o tamanho da cobra</button>
+</div>
+<button class="hint-btn" data-hint="setInterval recebe uma função e um tempo em milissegundos." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">Se o intervalo fosse 500 milissegundos em vez de 120, a cobra ficaria mais rápida ou mais lenta? Por quê?</p>
+<div class="codeblock" data-cbid="snake-challenge-3">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// 120 ou 500: qual deixa a cobra mais rápida?
+// escreva sua resposta como comentário
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>// 500 milissegundos é mais lento:
+// o laço esperaria 500 ms entre cada passo,
+// em vez de 120 ms — quase 4 vezes mais devagar.</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> o laço é o coração do jogo: sem ele, a cobra daria um passo só e pararia. Trocar o intervalo muda a velocidade — e o mesmo raciocínio vale para qualquer repetição em programação.</div>
+<label class="marker-done"><input data-mark="snake-licao-3" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="prev" href="#snake-licao-2"><span class="lbl2">ANTERIOR</span>← 01 · Condicionais — decidir para onde ir</a><a class="next" href="#snake-licao-4"><span class="lbl2">PRÓXIMO</span>03 · Listas — o corpo da cobrinha →</a></div>
+</section>
+
+<!-- 03 LISTAS -->
+<section class="topic" data-group="Estruturas de dados" data-title="Listas — o corpo da cobrinha" id="snake-licao-4">
+<div class="topic-head"><span class="topic-num">03</span><h2>Listas — o corpo da cobrinha</h2><button class="topic-star" data-star-target="snake-licao-4">★</button></div>
+<p class="dek">A cobra é uma lista de posições: a cabeça entra na frente, o rabo sai atrás.</p>
+<p>Uma <b>lista</b> guarda vários valores em ordem, um atrás do outro. O corpo da cobra É uma lista: cada item é a posição de um pedaço dela, e o primeiro item é sempre a cabeça.</p>
+<p>Para andar, o jogo coloca uma <b>nova cabeça</b> na frente da lista e tira o <b>último pedaço</b> de trás — a cobra parece deslizar. E quando ela come uma maçã, o jogo simplesmente NÃO tira o rabo: a lista fica maior, e a cobra cresce.</p>
+<div class="codeblock" data-cbid="snake-cb4">
+<div class="cb-top"><span class="cb-title">listas.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// cobra = lista de posições, cabeça primeiro
+cobra.unshift(novaCabeca); // entra na frente
+cobra.pop();               // sai o último de trás
+// comeu maçã? não tira o rabo: a cobra cresce!</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Antes: 3 pedaços
+Depois de andar: 3 pedaços
+Depois de comer: 4 pedaços</div>
+<div class="callout"><b>Dica:</b> <code>unshift()</code> coloca no começo, <code>push()</code> coloca no fim, <code>pop()</code> tira do fim e <code>shift()</code> tira do começo — os quatro juntos controlam qualquer lista.</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="listas" data-curso-link="python">Python · Listas</a> · <a href="#" data-capitulo="arrays" data-curso-link="js">JavaScript · Arrays (listas)</a></div>
+<div class="minigame" data-mg="mg-linha" data-mg-type="codigo">
+<div class="mg-title">🎮 MINIGAME · A LINHA CERTA</div>
+<p class="mg-text">A cobra acabou de comer uma maçã e precisa CRESCER. Qual linha de código faz isso acontecer?</p>
+<div class="mg-opts">
+<button class="mg-opt" data-mg-idx="0" type="button">cobra.pop();</button>
+<button class="mg-opt" data-mg-idx="1" type="button">cobra.shift();</button>
+<button class="mg-opt" data-mg-idx="2" type="button">cobra.unshift(novaCabeca); // sem tirar o rabo</button>
+<button class="mg-opt" data-mg-idx="3" type="button">cobra = [];</button>
+</div>
+<p class="mg-feedback"></p>
+</div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-4">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="A cobra é uma lista: cabeça, pedaço, pedaço, rabo. A ordem da lista é a ordem do corpo." data-qindex="0">
+<p class="q">O que é a cobra dentro do código do jogo?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Uma lista de posições, com a cabeça no primeiro lugar</button>
+<button class="opt" data-correct="false">Um número que conta as maçãs</button>
+<button class="opt" data-correct="false">Uma imagem fixa que não muda</button>
+</div>
+<button class="hint-btn" data-hint="Cada pedaço da cobra é uma posição (x, y) guardada em ordem." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="Normalmente o rabo sai a cada passo. Ao comer, o rabo não sai: a lista ganha um item e a cobra cresce." data-qindex="1" hidden>
+<p class="q">Como a cobra cresce quando come uma maçã?</p>
+<div class="opts">
+<button class="opt" data-correct="true">O jogo não tira o último pedaço naquele passo</button>
+<button class="opt" data-correct="false">O jogo desenha uma cobra nova maior</button>
+<button class="opt" data-correct="false">O jogo soma +1 ao placar e só</button>
+</div>
+<button class="hint-btn" data-hint="Andar é entra cabeça, sai rabo. Comer é entra cabeça, rabo fica." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">Uma cobra tem 5 pedaços e come 2 maçãs seguidas sem andar entre elas. Quantos pedaços ela passa a ter? (Dica: cada maçã impede o rabo de sair uma vez.)</p>
+<div class="codeblock" data-cbid="snake-challenge-4">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// cobra com 5 pedaços, come 2 maçãs seguidas
+// quantos pedaços ela passa a ter?
+// escreva sua conta abaixo
+let pedacos = 5;
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>let pedacos = 5;
+pedacos = pedacos + 1; // 1ª maçã: o rabo fica
+pedacos = pedacos + 1; // 2ª maçã: o rabo fica
+// total: 7 pedaços</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> a cobra é uma lista: entrar a cabeça na frente e tirar o rabo de trás faz ela andar; não tirar o rabo faz ela crescer. A ordem da lista é a ordem do corpo.</div>
+<label class="marker-done"><input data-mark="snake-licao-4" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="prev" href="#snake-licao-3"><span class="lbl2">ANTERIOR</span>← 02 · Laços de repetição — o corpo que segue a cabeça</a><a class="next" href="#snake-licao-5"><span class="lbl2">PRÓXIMO</span>04 · Funções — mover, comer, crescer →</a></div>
+</section>
+
+<!-- 04 FUNÇÕES -->
+<section class="topic" data-group="Organizando código" data-title="Funções — mover, comer, crescer" id="snake-licao-5">
+<div class="topic-head"><span class="topic-num">04</span><h2>Funções — mover, comer, crescer</h2><button class="topic-star" data-star-target="snake-licao-5">★</button></div>
+<p class="dek">Uma função é um bloco com nome que o jogo chama quando precisa.</p>
+<p>Uma <b>função</b> é um bloco de código com nome, que você escreve uma vez e chama quantas vezes quiser. Em vez de repetir "somar pontos, crescer a cobra, sortear uma maçã nova" em todo lugar, o jogo guarda isso numa função chamada <b>comerMaca</b> — e toda vez que a cabeça encosta na maçã, ele só diz: <b>comerMaca()</b>.</p>
+<p>Funções deixam o código organizado: cada uma resolve um pedacinho do jogo, com um nome que explica o que ela faz.</p>
+<div class="codeblock" data-cbid="snake-cb5">
+<div class="cb-top"><span class="cb-title">funcoes.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">function comerMaca() {
+    pontos = pontos + 10;
+    crescerCobra();
+    sortearNovaMaca();
+}
+
+// quando a cabeça encosta na maçã:
+comerMaca();</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Pontos: 10
+A cobra cresceu!
+Nova maçã sorteada.</div>
+<div class="callout"><b>Aprofundando:</b> parâmetros são os valores que entram na função (<code>pontos</code> e <code>valor</code>) e <code>return</code> é o valor que sai dela. Sem <code>return</code>, a função faz o trabalho mas não devolve nada para quem chamou.</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="funcoes" data-curso-link="python">Python · Funções</a> · <a href="#" data-capitulo="funcoes" data-curso-link="js">JavaScript · Funções</a></div>
+<h3 class="extra-h3">Mais um exemplo</h3>
+<div class="codeblock" data-cbid="snake-extra-5">
+<div class="cb-top"><span class="cb-title">somar_pontos.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">function somarPontos(pontos, valor) {
+    return pontos + valor;
+}
+
+let pontos = 0;
+pontos = somarPontos(pontos, 10);
+console.log("Pontos: " + pontos);</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Pontos: 10</div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-5">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="Função é um bloco com nome, reutilizável. comerMaca() é chamada toda vez que a cobra come." data-qindex="0">
+<p class="q">O que é uma função?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Um bloco de código com nome, que pode ser chamado várias vezes</button>
+<button class="opt" data-correct="false">Um erro que aparece quando o jogo trava</button>
+<button class="opt" data-correct="false">O botão de pausar a partida</button>
+</div>
+<button class="hint-btn" data-hint="Você escreve uma vez e usa sempre que precisar, só chamando pelo nome." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="Cada chamada de comerMaca() soma 10 ao placar: por isso o placar cresce maçã por maçã." data-qindex="1" hidden>
+<p class="q">No exemplo, o que "pontos = pontos + 10" faz dentro da função?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Soma 10 ao placar toda vez que a função é chamada</button>
+<button class="opt" data-correct="false">Zera o placar quando o jogo começa</button>
+<button class="opt" data-correct="false">Conta quantas maçãs existem no mapa</button>
+</div>
+<button class="hint-btn" data-hint="A função roda uma vez por maçã comida." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">Invente o nome de uma função que faria a cobra virar para a esquerda. O nome precisa dizer o que ela faz (ex.: virarEsquerda).</p>
+<div class="codeblock" data-cbid="snake-challenge-5">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// invente o nome de uma função que vira a cobra
+// para a esquerda. Ex.: function virarEsquerda() {}
+function __________() {
+
+}
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>function virarEsquerda() {
+    // muda a direção da cobra para a esquerda
+}
+// O nome diz a ação: verbo + direção.</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> funções dividem o jogo em peças com nome: cada uma resolve um pedacinho e pode ser chamada sempre que precisar. Parâmetros entram com valores e <code>return</code> devolve o resultado.</div>
+<label class="marker-done"><input data-mark="snake-licao-5" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="prev" href="#snake-licao-4"><span class="lbl2">ANTERIOR</span>← 03 · Listas — o corpo da cobrinha</a><a class="next" href="#snake-licao-6"><span class="lbl2">PRÓXIMO</span>05 · Colisão e fim de jogo — detectar o erro →</a></div>
+</section>
+
+<!-- 05 COLISÃO -->
+<section class="topic" data-group="Controle de fluxo" data-title="Colisão e fim de jogo — detectar o erro" id="snake-licao-6">
+<div class="topic-head"><span class="topic-num">05</span><h2>Colisão e fim de jogo — detectar o erro</h2><button class="topic-star" data-star-target="snake-licao-6">★</button></div>
+<p class="dek">Bater na parede ou no próprio corpo: o jogo verifica tudo, a cada passo.</p>
+<p>A cada passo do laço, o jogo verifica duas coisas: a cabeça saiu do mapa (bateu na parede)? A cabeça encostou em algum pedaço do próprio corpo? Se qualquer uma for verdadeira, é <b>fim de jogo</b>.</p>
+<p>Isso é uma condicional com o operador <b>OU</b> (||): basta UMA das duas ser verdadeira para o jogo acabar. É o mesmo "ou" que você usa no dia a dia: "se chover OU eu estiver cansado, fico em casa".</p>
+<div class="codeblock" data-cbid="snake-cb6">
+<div class="cb-top"><span class="cb-title">colisao.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">if (bateuNaParede || bateuNoCorpo) {
+    fimDeJogo();
+} else {
+    continuarJogando();
+}</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Bateu na parede? não
+Bateu no corpo? não
+→ continuarJogando()</div>
+<div class="callout"><b>Dica:</b> o <code>||</code> (OU) deixa passar se qualquer lado for verdadeiro; o <code>&amp;&amp;</code> (E) só deixa passar se os dois forem verdadeiros. Trocar um pelo outro muda completamente o fim do jogo.</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="operadores" data-curso-link="python">Python · Operadores</a> · <a href="#" data-capitulo="operadores" data-curso-link="js">JavaScript · Operadores</a></div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-6">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="Parede ou corpo: qualquer uma das duas encerra a partida. Por isso as duas são verificadas a cada passo." data-qindex="0">
+<p class="q">Quando o jogo termina por colisão?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Quando a cabeça bate na parede OU no próprio corpo</button>
+<button class="opt" data-correct="false">Só quando a cobra come 100 maçãs</button>
+<button class="opt" data-correct="false">Quando o tempo da partida acaba sozinho</button>
+</div>
+<button class="hint-btn" data-hint="São duas verificações, e basta uma delas ser verdadeira." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="Com ||, o fim de jogo acontece se bater na parede, se bater no corpo, ou nos dois." data-qindex="1" hidden>
+<p class="q">O que o operador || (OU) significa na verificação?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Basta uma das condições ser verdadeira para o bloco rodar</button>
+<button class="opt" data-correct="false">As duas condições precisam ser verdadeiras ao mesmo tempo</button>
+<button class="opt" data-correct="false">Ele soma os dois valores</button>
+</div>
+<button class="hint-btn" data-hint="Com OU, uma só já basta — diferente do E, que exige as duas." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">No modo Sem Parede, atravessar a borda leva a cobra para o outro lado. O que muda na verificação de colisão desse modo?</p>
+<div class="codeblock" data-cbid="snake-challenge-6">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// No modo Sem Parede, o que muda na verificação?
+// escreva sua resposta como comentário
+if (bateuNaParede || bateuNoCorpo) {
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>// A verificação de parede some: atravessar a
+// borda leva a cobra para o outro lado.
+// Só resta verificar se a cabeça bateu no
+// próprio corpo.</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> a cada passo o jogo pergunta: bateu na parede OU no próprio corpo? Um "sim" só já encerra a partida. Detectar o erro é o que permite o fim de jogo existir.</div>
+<label class="marker-done"><input data-mark="snake-licao-6" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="prev" href="#snake-licao-5"><span class="lbl2">ANTERIOR</span>← 04 · Funções — mover, comer, crescer</a><a class="next" href="#snake-licao-7"><span class="lbl2">PRÓXIMO</span>06 · Pontuação e níveis — XP e progresso →</a></div>
+</section>
+
+<!-- 06 PONTUAÇÃO E NÍVEIS -->
+<section class="topic" data-group="Na prática" data-title="Pontuação e níveis — XP e progresso" id="snake-licao-7">
+<div class="topic-head"><span class="topic-num">06</span><h2>Pontuação e níveis — XP e progresso</h2><button class="topic-star" data-star-target="snake-licao-7">★</button></div>
+<p class="dek">Contadores que só crescem: pontos, maçãs e o nível do jogador.</p>
+<p>O placar é um <b>contador</b>: uma variável que só cresce, somando um valor fixo a cada maçã. No NEXUS, cada maçã vale 10 pontos — e o nível do jogador vem do total acumulado: a cada 100 XP, o nível sobe 1.</p>
+<p>Contadores estão em todo jogo: pontos, maçãs comidas, partidas jogadas, dias seguidos de estudo. Todos funcionam do mesmo jeito: leia o valor atual, some alguma coisa e guarde de volta.</p>
+<div class="codeblock" data-cbid="snake-cb7">
+<div class="cb-top"><span class="cb-title">pontuacao.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">let pontos = 90;
+let nivel = 1;
+
+pontos = pontos + 10; // comeu uma maçã!
+pontos = pontos + 10; // comeu outra!
+
+if (pontos &gt;= 100) {
+    nivel = nivel + 1;
+}
+
+console.log("Pontos: " + pontos);
+console.log("Nível: " + nivel);</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Pontos: 110
+Nível: 2</div>
+<div class="callout"><b>Dica:</b> <code>pontos = pontos + 10</code> parece estranho à primeira vista, mas leia assim: o novo valor de <code>pontos</code> é o valor antigo mais 10. O <code>=</code> guarda o resultado da conta.</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="operadores" data-curso-link="python">Python · Operadores</a> · <a href="#" data-capitulo="operadores" data-curso-link="js">JavaScript · Operadores</a></div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-7">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="Cada maçã soma 10: 0 + 10 + 10 + 10 = 30 pontos." data-qindex="0">
+<p class="q">Se cada maçã vale 10 pontos, quantos pontos você tem depois de comer 3 maçãs?</p>
+<div class="opts">
+<button class="opt" data-correct="false">10 pontos</button>
+<button class="opt" data-correct="false">20 pontos</button>
+<button class="opt" data-correct="true">30 pontos</button>
+</div>
+<button class="hint-btn" data-hint="Some 10 uma vez por maçã: 10 + 10 + 10." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="Nível = Math.floor(250 / 100) + 1 = 2 + 1 = 3. O primeiro nível é o 1, não o 0." data-qindex="1" hidden>
+<p class="q">No NEXUS, cada 100 XP valem 1 nível. Com 250 XP, qual é o nível do jogador?</p>
+<div class="opts">
+<button class="opt" data-correct="false">Nível 2</button>
+<button class="opt" data-correct="true">Nível 3</button>
+<button class="opt" data-correct="false">Nível 4</button>
+</div>
+<button class="hint-btn" data-hint="250 dividido por 100 dá 2 — e o nível começa em 1." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">Você tem 110 pontos. Quantas maçãs faltam para chegar a 200 pontos?</p>
+<div class="codeblock" data-cbid="snake-challenge-7">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// você tem 110 pontos; faltam 90 para 200
+// quantas maçãs faltam? Escreva a conta:
+let faltam = 200 - 110;
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>let faltam = 200 - 110; // 90 pontos
+let macas = faltam / 10; // cada maçã vale 10
+// faltam 9 maçãs</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> pontuação é um contador: somar sempre o mesmo valor, maçã após maçã. E o nível é só uma leitura desse total — quando o placar cruza 100, 200, 300..., o nível acompanha.</div>
+<label class="marker-done"><input data-mark="snake-licao-7" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="prev" href="#snake-licao-6"><span class="lbl2">ANTERIOR</span>← 05 · Colisão e fim de jogo — detectar o erro</a><a class="next" href="#snake-licao-8"><span class="lbl2">PRÓXIMO</span>07 · Projeto final — monte o jogo →</a></div>
+</section>
+
+<!-- 07 PROJETO FINAL -->
+<section class="topic" data-group="Na prática" data-title="Projeto final — monte o jogo" id="snake-licao-8">
+<div class="topic-head"><span class="topic-num">07</span><h2>Projeto final — monte o jogo</h2><button class="topic-star" data-star-target="snake-licao-8">★</button></div>
+<p class="dek">Projeto final: junte todas as peças na ordem certa e crie o jogo.</p>
+<p>Você já viu todas as peças do Snake: <b>variáveis</b> guardam o placar e a cobra, <b>condicionais</b> decidem a direção e o fim do jogo, o <b>laço</b> repete tudo, a <b>lista</b> é o corpo da cobra e as <b>funções</b> organizam cada ação.</p>
+<p>Agora monte o jogo: toque nos passos abaixo <b>na ordem em que o programa precisa deles</b>. Se errar a ordem, o jogo não funciona — igual na programação de verdade.</p>
+<div class="codeblock" data-cbid="snake-cb8">
+<div class="cb-top"><span class="cb-title">snake.js</span>
+<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// o jogo completo, em 4 passos:
+criarCobra();
+// (laço) mover → comer → verificar
+// fim de jogo quando bater</pre>
+</div>
+<div class="out"><span class="lbl">SAÍDA ESPERADA</span>Cobra criada!
+Laço rodando: mover, comer, verificar...
+Jogo pronto para jogar. 🐍</div>
+<div class="callout"><b>Aprofunde-se:</b> <a href="#" data-capitulo="projeto" data-curso-link="python">Python · Projeto final</a> · <a href="#" data-capitulo="projeto" data-curso-link="js">JavaScript · Projeto final: lista de tarefas interativa</a></div>
+<div class="minigame" data-mg="mg-ordem" data-mg-type="ordem">
+<div class="mg-title">🎮 MINIGAME · MONTE O JOGO</div>
+<p class="mg-text">Toque nos passos na ordem certa em que o programa precisa deles. Se errar, a sequência recomeça.</p>
+<div class="mg-opts">
+<button class="mg-opt" data-mg-ordem="4" type="button">Verificar se a cobra bateu</button>
+<button class="mg-opt" data-mg-ordem="1" type="button">Criar a cobra e zerar o placar</button>
+<button class="mg-opt" data-mg-ordem="3" type="button">Comer a maçã e crescer</button>
+<button class="mg-opt" data-mg-ordem="2" type="button">Mover a cobra na direção certa</button>
+</div>
+<p class="mg-feedback"></p>
+</div>
+<div class="quiz" data-qtotal="2" data-quiz="snake-licao-8">
+<div class="qtitle">TESTE RÁPIDO <span class="qcounter"><span class="qc-now">1</span>/<span class="qc-total">2</span></span></div>
+<div class="qblock" data-explain="Primeiro o jogo cria a cobra e zera o placar: sem isso não há nada para mover ou verificar." data-qindex="0">
+<p class="q">Qual é o primeiro passo para montar o jogo?</p>
+<div class="opts">
+<button class="opt" data-correct="true">Criar a cobra e o placar (variáveis iniciais)</button>
+<button class="opt" data-correct="false">Verificar se a cobra bateu em algo</button>
+<button class="opt" data-correct="false">Sortear a décima maçã</button>
+</div>
+<button class="hint-btn" data-hint="Antes de mover qualquer coisa, o jogo precisa existir: cobra, placar e maçã." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<div class="qblock" data-explain="A verificação de colisão é o que encerra a partida. Sem ela, a cobra atravessaria tudo para sempre." data-qindex="1" hidden>
+<p class="q">O que acontece se o jogo nunca verificar colisão?</p>
+<div class="opts">
+<button class="opt" data-correct="true">A cobra atravessaria paredes e o próprio corpo sem o jogo acabar</button>
+<button class="opt" data-correct="false">A cobra ficaria mais rápida</button>
+<button class="opt" data-correct="false">As maçãs parariam de aparecer</button>
+</div>
+<button class="hint-btn" data-hint="Sem a verificação, nada detecta a batida — o jogo não saberia quando terminar." type="button">💡 dica</button>
+<p class="hint-text"></p>
+<p class="feedback"></p>
+</div>
+<button class="next-q-btn" hidden type="button">Próxima pergunta →</button>
+</div>
+<div class="challenge-box">
+<div class="challenge-head">🧩 Desafio prático</div>
+<p class="challenge-desc">Depois de montar o jogo aqui, faça o <a href="#" data-capitulo="projeto" data-curso-link="js">projeto final de JavaScript</a> — é o mesmo raciocínio, com outro programa.</p>
+<div class="codeblock" data-cbid="snake-challenge-8">
+<div class="cb-top"><span class="cb-title">desafio.js</span>
+<div class="cb-actions"><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>
+</div>
+<pre class="code-editor" contenteditable="true" spellcheck="false">// depois de montar o jogo, qual é o próximo
+// passo para continuar aprendendo?
+// escreva sua resposta como comentário
+</pre>
+</div>
+<button class="solution-toggle" type="button">Ver uma solução possível</button>
+<div class="solution-box" hidden><pre>// Faça o projeto final de JavaScript aqui
+// no Meus Cursos: é o mesmo raciocínio —
+// variáveis, funções e listas — com outro
+// programa (uma lista de tarefas).</pre></div>
+</div>
+<div class="callout"><b>Conclusão:</b> você montou o jogo: variáveis guardam, condicionais decidem, o laço repete, a lista é o corpo e as funções organizam. Trocar o tema é só trocar as peças — o raciocínio é o mesmo em qualquer programa.</div>
+<label class="marker-done"><input data-mark="snake-licao-8" type="checkbox"> marcar lição como concluída</label>
+<div class="chapnav"><a class="prev" href="#snake-licao-7"><span class="lbl2">ANTERIOR</span>← 06 · Pontuação e níveis — XP e progresso</a><a class="next" href="#snake-topo"><span class="lbl2">VOLTAR</span>Topo do guia ↑</a></div>
+</section>
+</main>
+</div>
+<!-- Command palette -->
+<div class="palette-overlay" id="paletteOverlay">
+<div class="palette">
+<div class="palette-input-row">
+<span class="palette-prompt">&gt;&gt;&gt;</span>
+<input autocomplete="off" class="palette-input" id="paletteInput" placeholder="Digite o nome de uma lição..." type="text"/>
+<span class="palette-esc">esc</span>
+</div>
+<div class="palette-results" id="paletteResults"></div>
+</div>
+</div>
+<div class="toast" id="toast">Progresso salvo</div>
+<div class="modal-overlay" id="achModal">
+<div class="modal-box">
+<div class="modal-termbar">
+<span class="modal-dots"><span></span><span></span><span></span></span>
+<span class="modal-path">conquistas.js</span>
+<button class="modal-close" id="achModalClose">✕</button>
+</div>
+<div class="modal-body">
+<h3>🏆 Conquistas</h3>
+<p class="modal-sub" id="achModalSub">&gt;&gt;&gt; 0 de 0 desbloqueadas</p>
+<div class="ach-list" id="achGrid"></div>
+</div>
+</div>
+</div>
+<div class="modal-overlay" id="statsModal">
+<div class="modal-box">
+<div class="modal-termbar">
+<span class="modal-dots"><span></span><span></span><span></span></span>
+<span class="modal-path">estatisticas.js</span>
+<button class="modal-close" id="statsModalClose">✕</button>
+</div>
+<div class="modal-body">
+<h3>📊 Estatísticas</h3>
+<p class="modal-sub">&gt;&gt;&gt; desempenho.resumo()</p>
+<div class="cert-banner" id="certBanner" hidden>
+<span>🎓 Você concluiu as 8 lições! Seu certificado está pronto.</span>
+<button id="certOpenBtn">Ver certificado</button>
+</div>
+<div class="term-out" id="statGrid"></div>
+</div>
+</div>
+</div>
+<div class="modal-overlay" id="certModal">
+<div class="modal-box">
+<div class="modal-termbar">
+<span class="modal-dots"><span></span><span></span><span></span></span>
+<span class="modal-path">certificado.js</span>
+<button class="modal-close" id="certModalClose">✕</button>
+</div>
+<div class="modal-body cert-wrap">
+<div class="cert-frame">
+<span class="cert-eyebrow">&gt;&gt;&gt; import aprendizado</span>
+<h3 class="cert-title">Certificado de Conclusão</h3>
+<p class="cert-sub">Curso Snake — 8 lições, aprenda programação com o jogo</p>
+<div class="cert-name" id="certName" contenteditable="true" spellcheck="false">Seu nome aqui</div>
+<p class="cert-foot" id="certDate">concluído em --/--/----</p>
+</div>
+<div class="cert-actions">
+<button id="certPrintBtn">🖨 imprimir / salvar em PDF</button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<div class="course-app" data-course="licao-dia" id="app-licao-dia">
+<div class="scrollbar" id="scrollbar"></div>
+<div class="topbar">
+<span class="tmark">📅 licao_do_dia</span>
+<div class="tbtns">
+<button aria-label="Abrir menu" class="iconbtn" id="hamburger">☰</button>
+</div>
+</div>
+<div class="overlay" id="overlay"></div>
+<div class="shell">
+<nav class="side" id="sidenav">
+<div class="side-head">
+<div class="side-head-row">
+<div class="ringwrap">
+<svg height="44" viewbox="0 0 44 44" width="44">
+<defs>
+<linearGradient id="ringGrad" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="var(--blue-bright)"></stop>
+<stop offset="100%" stop-color="var(--yellow)"></stop>
+</linearGradient>
+</defs>
+<circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+<circle class="ring-fg" cx="22" cy="22" id="ringFg" r="18" stroke-dasharray="113" stroke-dashoffset="113"></circle>
+</svg>
+<div class="ring-pct" id="ringPct">0%</div>
+</div>
+<div class="brand">
+<span class="mark">📅 um desafio por dia</span>
+<h1>Lição do Dia</h1>
+<p>streak, XP de aprendizado e avaliações</p>
+</div>
+</div>
+<div class="quickrow">
+<button class="qbtn" id="themeBtn" title="Alternar tema claro/escuro">🌓 tema</button>
+<button class="qbtn fontbtn" id="fontDecBtn" title="Diminuir fonte">A-</button>
+<button class="qbtn fontbtn" id="fontIncBtn" title="Aumentar fonte">A+</button>
+</div>
+<div class="statusline">
+<span><b id="levelVal">1</b> · <span id="xpVal">0 XP</span></span>
+<span class="sl-streak sl-zero" id="streakVal">🔥 0d</span>
+</div>
+<div class="xpbar"><div class="xpbar-fill" id="xpBarFill"></div></div>
+</div>
+<div class="searchwrap">
+<input class="searchbox" id="searchbox" placeholder="Filtrar seções..." type="text"/>
+</div>
+<div class="navscroll" id="navscroll">
+<div class="navgroup" data-group="hoje">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">HOJE</span><span class="gcount">0/1</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="licao-dia-hoje" href="#licao-dia-hoje"><span class="idx">00</span><span class="lbl">Lição do dia</span><span class="check">✓</span><span class="star" data-star="licao-dia-hoje">★</span></a>
+</div>
+</div>
+<div class="navgroup" data-group="avaliacao">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">AVALIAÇÃO</span><span class="gcount">0/1</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="licao-dia-avaliacoes" href="#licao-dia-avaliacoes"><span class="idx">01</span><span class="lbl">Avaliação de lição</span><span class="check">✓</span><span class="star" data-star="licao-dia-avaliacoes">★</span></a>
+</div>
+</div>
+<div class="navgroup" data-group="ajuda">
+<button class="navgroup-head"><span class="chev">▾</span><span class="glabel">AJUDA</span><span class="gcount">0/1</span></button>
+<div class="gprogress"><div class="gprogress-fill"></div></div>
+<div class="navgroup-body">
+<a class="navlink" data-target="licao-dia-qa" href="#licao-dia-qa"><span class="idx">02</span><span class="lbl">Perguntas frequentes</span><span class="check">✓</span><span class="star" data-star="licao-dia-qa">★</span></a>
+</div>
+</div>
+</div>
+<div class="side-foot">
+<button class="continue-btn" id="continueBtn">
+<span class="cb-lbl">LIÇÃO DE HOJE</span>
+<span class="cb-chap" id="continueChap">—</span>
+</button>
+</div>
+</nav>
+<main>
+<div class="crumbbar" id="crumbbar">
+<span class="cg" id="crumbGroup">Início</span><span class="sep">/</span><span class="cc" id="crumbChap">visão geral</span>
+</div>
+<div class="hero" id="licao-dia-topo">
+<div class="hero-inner">
+<span class="kicker">desafio diário · streak · xp de aprendizado</span>
+<h1>Uma lição por dia, todo dia.</h1>
+<p class="lead">Todo dia aparece um desafio novo aqui: revisar um capítulo, responder um quiz, resolver um desafio de código ou ler uma lição do Curso Snake. Conclua a lição do dia para manter sua sequência (streak) e ganhar XP de aprendizado — um XP só do curso, separado do XP do jogo.</p>
+<div class="progress-wrap">
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label">
+<span id="progressLabel">0 de 3 seções concluídas</span>
+</div>
+</div>
+<div class="callout" style="margin-top:22px;max-width:520px;"><b>Sobre a data:</b> a lição do dia é sorteada pela data e só pode ser concluída uma vez por dia. Quando há internet, a data é conferida com um servidor público de horário (worldtimeapi.org ou timeapi.io); sem internet, vale a data do seu dispositivo — nesse caso, mudar o relógio do aparelho pode adiantar a lição. Nada aqui depende do jogo nem do Supabase.</div>
+</div>
+</div>
+
+<!-- 00 LIÇÃO DO DIA -->
+<section class="topic" data-group="Hoje" data-title="Lição do dia" id="licao-dia-hoje">
+<div class="topic-head"><span class="topic-num">📅</span><h2>Lição do dia</h2><button class="topic-star" data-star-target="licao-dia-hoje">★</button></div>
+<p class="dek" id="ldDek">Seu desafio de hoje, sorteado pela data.</p>
+<div class="daily-card" id="ldCard">
+<div class="dc-date" id="ldDate">—</div>
+<span class="dc-type" id="ldType">—</span><span class="ld-done-tag" id="ldDoneTag">✓ concluída hoje</span>
+<h3 id="ldTitle">Carregando a lição do dia…</h3>
+<p id="ldDesc"></p>
+<div id="ldBody"></div>
+<div class="callout"><b>Recompensa:</b> +20 XP de aprendizado ao concluir. Concluir a lição marca o dia no seu streak.</div>
+<div class="ld-actions">
+<button class="startbtn" id="ldDoneBtn" type="button">✅ Concluir lição do dia (+20 XP)</button>
+<button class="paletteopen" id="ldRateBtn" type="button">Avaliar esta lição ↓</button>
+</div>
+<p class="ld-status" id="ldStatus"></p>
+</div>
+<div class="callout"><b>Como funciona o streak:</b> cada dia com a lição concluída soma 1 à sequência. Se você pular um dia, a sequência recomeça do 1 no próximo dia concluído. O streak e o XP ficam salvos só neste navegador.</div>
+<label class="marker-done"><input data-mark="licao-dia-hoje" type="checkbox"> marcar seção como concluída</label>
+<div class="chapnav"><a class="next" href="#licao-dia-avaliacoes"><span class="lbl2">PRÓXIMO</span>01 · Avaliação de lição →</a></div>
+</section>
+
+<!-- 01 AVALIAÇÃO DE LIÇÃO -->
+<section class="topic" data-group="Avaliação" data-title="Avaliação de lição" id="licao-dia-avaliacoes">
+<div class="topic-head"><span class="topic-num">★</span><h2>Avaliação de lição</h2><button class="topic-star" data-star-target="licao-dia-avaliacoes">★</button></div>
+<p class="dek">Conte como foi cada lição ou capítulo — e reveja depois o que achou difícil.</p>
+<p>Escolha o curso e o capítulo (ou lição do Curso Snake), marque como foi para você — <b>Fácil</b>, <b>Médio</b> ou <b>Difícil</b> — e, se quiser, deixe um comentário curto. A avaliação fica salva só neste navegador e pode ser alterada quando você quiser: basta avaliar o mesmo capítulo de novo.</p>
+<div class="eval-form" id="evalForm">
+<label for="evalCourse">Curso</label>
+<select id="evalCourse">
+<option value="python">🐍 Python</option>
+<option value="html">&lt;/&gt; HTML</option>
+<option value="css">{ } CSS</option>
+<option value="js">⚡ JavaScript</option>
+<option value="java">☕ Java</option>
+<option value="snake">🐍 Curso Snake</option>
+</select>
+<label for="evalChapter">Capítulo / lição</label>
+<select id="evalChapter"></select>
+<label>Dificuldade</label>
+<div class="diff-btns" id="evalDiff">
+<button type="button" class="diff-btn" data-diff="facil">😊 Fácil</button>
+<button type="button" class="diff-btn" data-diff="medio">😐 Médio</button>
+<button type="button" class="diff-btn" data-diff="dificil">😅 Difícil</button>
+</div>
+<label for="evalComment">Comentário curto (opcional, até 280 caracteres)</label>
+<textarea id="evalComment" maxlength="280" placeholder="Ex.: o exemplo da maçã ajudou a entender variáveis."></textarea>
+<button class="startbtn" id="evalSaveBtn" type="button" style="margin-top:16px;">Salvar avaliação</button>
+<p class="ld-status" id="evalStatus"></p>
+</div>
+<div class="eval-summary" id="evalSummary"></div>
+<div id="evalList"></div>
+<div class="callout" style="margin-top:22px;max-width:640px;"><b>Dica de revisão:</b> quando for revisar, comece pelos capítulos marcados como <b>Difícil</b> — são eles que mais precisam de uma segunda passada.</div>
+<label class="marker-done"><input data-mark="licao-dia-avaliacoes" type="checkbox"> marcar seção como concluída</label>
+<div class="chapnav"><a class="next" href="#licao-dia-qa"><span class="lbl2">PRÓXIMO</span>02 · Perguntas frequentes →</a></div>
+</section>
+
+<!-- 02 PERGUNTAS FREQUENTES -->
+<section class="topic" data-group="Ajuda" data-title="Perguntas frequentes" id="licao-dia-qa">
+<div class="topic-head"><span class="topic-num">?</span><h2>Perguntas frequentes</h2><button class="topic-star" data-star-target="licao-dia-qa">★</button></div>
+<p class="dek">Dúvidas sobre a Lição do Dia, o streak, o XP de aprendizado e as avaliações.</p>
+<details class="faq-item">
+<summary>O que é a Lição do Dia?</summary>
+<p>É um desafio diário sorteado pela data: revisar um capítulo, responder um quiz, resolver um desafio de código ou ler uma lição do Curso Snake. Todo dia tem uma lição diferente, e a mesma data sempre sorteia a mesma lição.</p>
+</details>
+<details class="faq-item">
+<summary>Como funciona o streak (sequência)?</summary>
+<p>Cada dia em que você conclui a lição soma 1 à sequência. Se você concluir hoje e amanhã, o streak vai para 2, depois 3, e assim por diante. Se pular um dia, a sequência recomeça do 1 no próximo dia concluído. Concluir a lição duas vezes no mesmo dia não soma duas vezes.</p>
+</details>
+<details class="faq-item">
+<summary>O que é o XP de aprendizado?</summary>
+<p>É a pontuação de estudo do curso: cada lição do dia concluída vale 20 XP. A cada 100 XP você sobe 1 nível. Ele é próprio do curso e fica salvo neste navegador.</p>
+</details>
+<details class="faq-item">
+<summary>O XP do curso vale dentro do jogo Snake?</summary>
+<p>Não. O XP de aprendizado é só do curso e não entra no jogo; o jogo tem as próprias moedas e o próprio XP. Os dois progressos são separados.</p>
+</details>
+<details class="faq-item">
+<summary>Como a data é validada?</summary>
+<p>Quando há internet, a página confere a data com um servidor público de horário (worldtimeapi.org ou timeapi.io, fuso America/Sao_Paulo) e usa essa data para sortear e validar a lição. Sem internet, vale a data do seu dispositivo. Por isso, mudar o relógio do aparelho com a internet desligada pode adiantar a lição — é uma limitação de qualquer validação feita só no navegador, sem conta e sem backend.</p>
+</details>
+<details class="faq-item">
+<summary>Posso concluir a lição de ontem depois?</summary>
+<p>Não — cada lição vale só no dia dela, uma vez por dia. Se perder um dia, não dá para recuperar: é só voltar no dia seguinte e começar uma nova sequência.</p>
+</details>
+<details class="faq-item">
+<summary>Onde ficam salvos meu streak, meu XP e minhas avaliações?</summary>
+<p>Só neste navegador, em chaves próprias do curso (curso_licao_dia_* e curso_xp_aprendizado). Limpar os dados do navegador apaga esse progresso. Não há conta, não há envio para servidor nenhum.</p>
+</details>
+<details class="faq-item">
+<summary>Como avalio uma lição ou capítulo?</summary>
+<p>Na seção Avaliação de lição: escolha o curso e o capítulo, marque Fácil, Médio ou Difícil e, se quiser, escreva um comentário curto. Para mudar uma avaliação, é só avaliar o mesmo capítulo de novo — a mais recente vale.</p>
+</details>
+<details class="faq-item">
+<summary>Para que serve avaliar?</summary>
+<p>Para organizar sua revisão: a lista de avaliações mostra o que você achou de cada capítulo, e os marcados como Difícil são os primeiros que vale a pena rever. O resumo no topo da lista conta quantos capítulos você já avaliou e como foi cada um.</p>
+</details>
+<details class="faq-item">
+<summary>Minhas avaliações e dúvidas são enviadas para algum lugar?</summary>
+<p>Não. Tudo fica salvo localmente, neste navegador. Não há conta, não há backend e ninguém além de você vê essas informações.</p>
+</details>
+<details class="faq-item">
+<summary>A Lição do Dia precisa de internet?</summary>
+<p>Não para estudar: a lição, o streak e o XP funcionam offline, usando a data do dispositivo. A internet só é usada para conferir a data com o servidor de horário, quando disponível.</p>
+</details>
+<div class="qa-ask">
+<h3>Anote sua dúvida</h3>
+<p>Sem conta e sem backend: sua dúvida fica salva só neste navegador, para você lembrar de perguntar ou pesquisar depois.</p>
+<textarea id="qaInput" maxlength="280" placeholder="Ex.: não entendi o que é uma lista..."></textarea>
+<button class="startbtn" id="qaSaveBtn" type="button" style="margin-top:12px;">Salvar dúvida</button>
+<p class="ld-status" id="qaStatus"></p>
+<div id="qaList"></div>
+</div>
+<label class="marker-done"><input data-mark="licao-dia-qa" type="checkbox"> marcar seção como concluída</label>
+<div class="chapnav"><a class="next" href="#licao-dia-hoje"><span class="lbl2">VOLTAR</span>← 00 · Lição do dia</a></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast">Progresso salvo</div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script>
 
@@ -10915,6 +12047,9 @@ try {
     scrollbar.style.width = scrolled + '%';
   });
 
+  // expõe os executores deste curso para o despachante global (botões onclick="runCode(this)")
+  (window.__courseRunners = window.__courseRunners || {})['python'] = { run: runCode, copy: copyCode };
+
 })();
 } catch(e) { console.error('Erro ao iniciar curso python:', e); }
 
@@ -11471,6 +12606,9 @@ try {
     scrollbar.style.width = scrolled + '%';
   });
 
+  // expõe os executores deste curso para o despachante global (botões onclick="runCode(this)")
+  (window.__courseRunners = window.__courseRunners || {})['html'] = { run: runCode, copy: copyCode };
+
 })();
 } catch(e) { console.error('Erro ao iniciar curso html:', e); }
 
@@ -12026,6 +13164,9 @@ try {
     const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
     scrollbar.style.width = scrolled + '%';
   });
+
+  // expõe os executores deste curso para o despachante global (botões onclick="runCode(this)")
+  (window.__courseRunners = window.__courseRunners || {})['css'] = { run: runCode, copy: copyCode };
 
 })();
 } catch(e) { console.error('Erro ao iniciar curso css:', e); }
@@ -12601,6 +13742,9 @@ try {
     scrollbar.style.width = scrolled + '%';
   });
 
+  // expõe os executores deste curso para o despachante global (botões onclick="runCode(this)")
+  (window.__courseRunners = window.__courseRunners || {})['js'] = { run: runCode, copy: copyCode };
+
 })();
 } catch(e) { console.error('Erro ao iniciar curso js:', e); }
 
@@ -13143,8 +14287,1390 @@ try {
     scrollbar.style.width = scrolled + '%';
   });
 
+  // expõe os executores deste curso para o despachante global (botões onclick="runCode(this)")
+  (window.__courseRunners = window.__courseRunners || {})['java'] = { run: runCode, copy: copyCode };
+
 })();
 } catch(e) { console.error('Erro ao iniciar curso java:', e); }
+
+  // ===================== CURSO: SNAKE =====================
+
+try {
+(function(){
+  const root = document.getElementById('app-snake');
+  const STORAGE_KEY = 'curso_snake_progresso';
+  const FAV_KEY = 'curso_snake_favoritos';
+  const COLLAPSE_KEY = 'curso_snake_grupos_colapsados';
+  const LAST_KEY = 'curso_snake_ultimo_capitulo';
+  const THEME_KEY = 'curso_snake_tema';
+  const FONT_KEY = 'curso_snake_fonte';
+  const GAME_KEY = 'curso_snake_progresso_xp';
+
+  function loadJSON(key){ try{ return JSON.parse(localStorage.getItem(key)) || {}; }catch(e){ return {}; } }
+  function saveJSON(key, data){ try{ localStorage.setItem(key, JSON.stringify(data)); }catch(e){} }
+
+  let progress = loadJSON(STORAGE_KEY);
+  let favorites = loadJSON(FAV_KEY);
+  let collapsed = loadJSON(COLLAPSE_KEY);
+
+  function showToast(msg){
+    const t = root.querySelector('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove('show'), 1600);
+  }
+
+  function copyCode(btn){
+    const pre = btn.closest('.codeblock').querySelector('pre');
+    navigator.clipboard.writeText(pre.innerText).then(() => {
+      const old = btn.textContent;
+      btn.textContent = 'copiado!';
+      setTimeout(() => btn.textContent = old, 1400);
+    });
+  }
+
+  // =========================================================
+  // ===== TEMA (claro / escuro) ================================
+  // =========================================================
+  const themeBtn = root.querySelector('#themeBtn');
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
+    themeBtn.textContent = theme === 'light' ? '🌞 tema' : '🌓 tema';
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  themeBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // =========================================================
+  // ===== TAMANHO DA FONTE =====================================
+  // =========================================================
+  const FONT_SIZES = [14, 15, 16, 17, 18, 19, 20];
+  let fontIdx = parseInt(localStorage.getItem(FONT_KEY), 10);
+  if (isNaN(fontIdx) || fontIdx < 0 || fontIdx >= FONT_SIZES.length) fontIdx = 2; // 16px padrão
+  function applyFontSize(){
+    document.documentElement.style.fontSize = FONT_SIZES[fontIdx] + 'px';
+    localStorage.setItem(FONT_KEY, String(fontIdx));
+  }
+  applyFontSize();
+  root.querySelector('#fontDecBtn').addEventListener('click', () => { fontIdx = Math.max(0, fontIdx - 1); applyFontSize(); });
+  root.querySelector('#fontIncBtn').addEventListener('click', () => { fontIdx = Math.min(FONT_SIZES.length - 1, fontIdx + 1); applyFontSize(); });
+
+  // =========================================================
+  // ===== XP / NÍVEL / SEQUÊNCIA / CONQUISTAS / ESTATÍSTICAS ===
+  // =========================================================
+  const XP_PER_LEVEL = 100;
+  const ACHIEVEMENTS = [
+    { id: 'primeira_licao', icon: '🌱', name: 'Primeiro passo', desc: 'Conclua sua primeira lição', check: g => g.chaptersDone >= 1 },
+    { id: 'meio_caminho', icon: '🏃', name: 'Meio do caminho', desc: 'Conclua 4 lições', check: g => g.chaptersDone >= 4 },
+    { id: 'curso_completo', icon: '🎓', name: 'Curso completo', desc: 'Conclua as 8 lições', check: g => g.chaptersDone >= 8 },
+    { id: 'dez_acertos', icon: '🎯', name: 'Mira certeira', desc: 'Acerte 10 exercícios', check: g => g.correctAnswers >= 10 },
+    { id: 'todos_acertos', icon: '💯', name: 'Sem erros', desc: 'Acerte 16 exercícios', check: g => g.correctAnswers >= 16 },
+    { id: 'sequencia_3', icon: '🔥', name: 'Constância', desc: 'Estude 3 dias seguidos', check: g => g.streak >= 3 },
+    { id: 'sequencia_7', icon: '🔥', name: 'Uma semana!', desc: 'Estude 7 dias seguidos', check: g => g.streak >= 7 },
+    { id: 'code_runner', icon: '⚡', name: 'Mãos na massa', desc: 'Execute código 5 vezes', check: g => g.codeRuns >= 5 },
+    { id: 'code_runner_8', icon: '🚀', name: 'Programador de verdade', desc: 'Execute código 8 vezes', check: g => g.codeRuns >= 8 },
+    { id: 'nivel_5', icon: '⭐', name: 'Nível 5', desc: 'Alcance o nível 5', check: g => levelFor(g.xp) >= 5 },
+    { id: 'curioso', icon: '🔍', name: 'Curioso', desc: 'Use a busca de capítulos', check: g => g.usedSearch },
+    { id: 'favoritou', icon: '★', name: 'Organizado', desc: 'Marque um capítulo como favorito', check: g => g.usedFavorite },
+  ];
+
+  let game = Object.assign({
+    xp: 0, chaptersDone: 0, correctAnswers: 0, wrongAnswers: 0, codeRuns: 0,
+    streak: 0, lastVisitDate: null, unlocked: [], usedSearch: false, usedFavorite: false
+  }, loadJSON(GAME_KEY));
+
+  function levelFor(xp){ return Math.floor(xp / XP_PER_LEVEL) + 1; }
+
+  function saveGame(){ saveJSON(GAME_KEY, game); }
+
+  function addXP(amount, reason){
+    const beforeLevel = levelFor(game.xp);
+    game.xp += amount;
+    const afterLevel = levelFor(game.xp);
+    saveGame();
+    refreshXPUI();
+    if (afterLevel > beforeLevel){
+      showToast('🎉 Nível ' + afterLevel + ' alcançado!');
+    }
+    checkAchievements();
+  }
+
+  function refreshXPUI(){
+    const level = levelFor(game.xp);
+    root.querySelector('#xpVal').textContent = game.xp + ' xp';
+    root.querySelector('#levelVal').textContent = 'nível ' + level;
+    const streakEl = root.querySelector('#streakVal');
+    streakEl.textContent = '🔥 ' + game.streak + 'd';
+    streakEl.classList.toggle('sl-zero', game.streak === 0);
+    const inLevel = game.xp % XP_PER_LEVEL;
+    root.querySelector('#xpBarFill').style.width = inLevel + '%';
+  }
+
+  function checkAchievements(){
+    let newlyUnlocked = null;
+    ACHIEVEMENTS.forEach(a => {
+      if (!game.unlocked.includes(a.id) && a.check(game)){
+        game.unlocked.push(a.id);
+        newlyUnlocked = a;
+      }
+    });
+    if (newlyUnlocked){
+      saveGame();
+      showToast('🏆 Conquista desbloqueada: ' + newlyUnlocked.name);
+    }
+  }
+
+  // ----- streak (sequência diária) -----
+  function todayStr(){ return new Date().toISOString().slice(0, 10); }
+  function updateStreak(){
+    const today = todayStr();
+    if (game.lastVisitDate === today) return; // já contabilizado hoje
+    if (game.lastVisitDate){
+      const last = new Date(game.lastVisitDate + 'T00:00:00');
+      const now = new Date(today + 'T00:00:00');
+      const diffDays = Math.round((now - last) / 86400000);
+      game.streak = diffDays === 1 ? game.streak + 1 : 1;
+    } else {
+      game.streak = 1;
+    }
+    game.lastVisitDate = today;
+    saveGame();
+  }
+  updateStreak();
+  refreshXPUI();
+
+  // ----- modais: conquistas / estatísticas / certificado -----
+  function renderAchievements(){
+    const list = root.querySelector('#achGrid');
+    list.innerHTML = ACHIEVEMENTS.map(a => {
+      const unlocked = game.unlocked.includes(a.id);
+      return '<div class="ach-row' + (unlocked ? ' unlocked' : '') + '">' +
+        '<span class="ach-mark">[' + (unlocked ? '✓' : ' ') + ']</span>' +
+        '<span class="ach-icon">' + a.icon + '</span>' +
+        '<span class="ach-text"><span class="ach-name">' + a.name + '</span>' +
+        '<span class="ach-desc">' + a.desc + '</span></span></div>';
+    }).join('');
+    root.querySelector('#achModalSub').textContent = '>>> ' + game.unlocked.length + ' de ' + ACHIEVEMENTS.length + ' desbloqueadas';
+  }
+
+  function renderStats(){
+    const totalAnswers = game.correctAnswers + game.wrongAnswers;
+    const accuracy = totalAnswers > 0 ? Math.round(game.correctAnswers / totalAnswers * 100) : 0;
+    const out = root.querySelector('#statGrid');
+    const rows = [
+      ['xp_total', game.xp],
+      ['nivel', levelFor(game.xp)],
+      ['sequencia_dias', game.streak],
+      ['licoes_concluidas', game.chaptersDone + ' / 8'],
+      ['acerto_exercicios', accuracy + '%'],
+      ['codigos_executados', game.codeRuns],
+    ];
+    out.innerHTML = '<div class="to-prompt">&gt;&gt;&gt; {</div>' +
+      rows.map(([k, v]) => '<div class="to-line">&nbsp;&nbsp;<span class="to-key">"' + k + '":</span> <span class="to-val">' + v + '</span></div>').join('') +
+      '<div class="to-prompt">}</div>';
+
+    const banner = root.querySelector('#certBanner');
+    banner.hidden = game.chaptersDone < 8;
+  }
+
+  function openModal(id){ root.querySelector('#' + id).classList.add('show'); }
+  function closeModal(id){ root.querySelector('#' + id).classList.remove('show'); }
+
+  root.querySelector('#achBtn').addEventListener('click', () => { renderAchievements(); openModal('achModal'); });
+  root.querySelector('#statsBtn').addEventListener('click', () => { renderStats(); openModal('statsModal'); });
+  root.querySelector('#achModalClose').addEventListener('click', () => closeModal('achModal'));
+  root.querySelector('#statsModalClose').addEventListener('click', () => closeModal('statsModal'));
+  root.querySelector('#achModal').addEventListener('click', (e) => { if (e.target.id === 'achModal') closeModal('achModal'); });
+  root.querySelector('#statsModal').addEventListener('click', (e) => { if (e.target.id === 'statsModal') closeModal('statsModal'); });
+
+  // ----- certificado -----
+  const CERT_NAME_KEY = 'curso_snake_cert_nome';
+  const certName = root.querySelector('#certName');
+  const savedCertName = localStorage.getItem(CERT_NAME_KEY);
+  if (savedCertName) certName.textContent = savedCertName;
+  certName.addEventListener('blur', () => localStorage.setItem(CERT_NAME_KEY, certName.textContent.trim() || 'Seu nome aqui'));
+  certName.addEventListener('focus', () => { if (certName.textContent === 'Seu nome aqui') certName.textContent = ''; });
+
+  function openCertificate(){
+    const d = new Date();
+    root.querySelector('#certDate').textContent = 'concluído em ' + d.toLocaleDateString('pt-BR');
+    closeModal('statsModal');
+    openModal('certModal');
+  }
+  root.querySelector('#certOpenBtn').addEventListener('click', openCertificate);
+  root.querySelector('#certModalClose').addEventListener('click', () => closeModal('certModal'));
+  root.querySelector('#certModal').addEventListener('click', (e) => { if (e.target.id === 'certModal') closeModal('certModal'); });
+  root.querySelector('#certPrintBtn').addEventListener('click', () => window.print());
+
+  // =========================================================
+  // ===== "EXECUTAR" (Java não roda no navegador) ==============
+  // Este curso mostra a saída real esperada (pré-calculada) —
+  // para rodar de verdade, use uma IDE ou um compilador online.
+  // =========================================================
+  function runCode(btn){
+    const block = btn.closest('.codeblock');
+    const out = block.nextElementSibling;
+    const wasShown = out.classList.contains('shown');
+    out.classList.toggle('shown');
+    if (!wasShown){
+      game.codeRuns += 1;
+      saveGame();
+      addXP(2, 'run');
+    }
+  }
+
+  // =========================================================
+  // ===== QUIZ (com dicas e 2 perguntas por capítulo) ==========
+  // =========================================================
+  root.querySelectorAll('.quiz').forEach(quiz => {
+    const qblocks = Array.from(quiz.querySelectorAll('.qblock'));
+    const nextBtn = quiz.querySelector('.next-q-btn');
+    const counterNow = quiz.querySelector('.qc-now');
+    let current = 0;
+
+    function setupBlock(block){
+      const opts = block.querySelectorAll('.opt');
+      const feedback = block.querySelector('.feedback');
+      const hintBtn = block.querySelector('.hint-btn');
+      const hintText = block.querySelector('.hint-text');
+      let answered = false;
+
+      if (hintBtn){
+        hintBtn.addEventListener('click', () => {
+          hintText.textContent = '💡 ' + hintBtn.dataset.hint;
+          hintText.classList.add('shown');
+          hintBtn.disabled = true;
+        });
+      }
+
+      opts.forEach(opt => {
+        opt.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const isCorrect = opt.dataset.correct === 'true';
+          opts.forEach(o => { if (o.dataset.correct === 'true') o.classList.add('correct'); else if (o === opt) o.classList.add('wrong'); });
+          feedback.style.display = 'block';
+
+          const explain = block.dataset.explain || '';
+          if (isCorrect){
+            game.correctAnswers += 1;
+            feedback.innerHTML = 'Isso mesmo! <span class="xp-pop">+10 XP</span>' + (explain ? '<span class="q-explain">' + explain + '</span>' : '');
+            addXP(10, 'correct');
+          } else {
+            game.wrongAnswers += 1;
+            saveGame();
+            feedback.textContent = 'Não foi essa — a resposta certa está marcada em verde.' + (explain ? ' ' + explain : '');
+          }
+
+          const isLast = (current === qblocks.length - 1);
+          if (!isLast){
+            nextBtn.hidden = false;
+          } else {
+            const section = quiz.closest('section.topic');
+            const box = section.querySelector('.marker-done input');
+            if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change')); }
+          }
+        });
+      });
+    }
+
+    qblocks.forEach(setupBlock);
+
+    if (nextBtn){
+      nextBtn.addEventListener('click', () => {
+        qblocks[current].hidden = true;
+        current += 1;
+        qblocks[current].hidden = false;
+        if (counterNow) counterNow.textContent = String(current + 1);
+        nextBtn.hidden = true;
+      });
+    }
+  });
+
+
+  // =========================================================
+  // ===== MINIGAMES DO CURSO SNAKE =============================
+  // =========================================================
+  // L2 "Decida a direção" e L4 "A linha certa": escolha única com
+  // feedback próprio por opção (pode tentar de novo até acertar).
+  // L8 "Monte o jogo": tocar os passos na ordem certa (1→2→3→4).
+  const MG_FEEDBACKS = {
+    'mg-direcao': {
+      cima: 'Isso! A cobra subiu, comeu a maçã e cresceu — é exatamente o que o "if" decide no jogo.',
+      baixo: 'Ops! Abaixo está o próprio corpo da cobra — ela bateria nele. Tente outra direção.',
+      esquerda: 'A cobra foi para a esquerda e passou longe da maçã. A maçã está acima — tente de novo.',
+      direita: 'A cobra foi para a direita e passou longe da maçã. A maçã está acima — tente de novo.'
+    },
+    'mg-linha': [
+      'pop() tira o ÚLTIMO pedaço — isso faria a cobra encolher, não crescer.',
+      'shift() tira o PRIMEIRO pedaço, ou seja, a cabeça — a cobra perderia a cabeça!',
+      'Exato! Entrar a nova cabeça na frente SEM tirar o rabo é o truque que faz a cobra crescer.',
+      'Isso apagaria a cobra inteira! A lista ficaria vazia e o jogo acabaria.'
+    ]
+  };
+  const MG_CORRECT = { 'mg-direcao': 'cima', 'mg-linha': 2 };
+
+  root.querySelectorAll('.minigame').forEach(mg => {
+    const id = mg.dataset.mg;
+    const type = mg.dataset.mgType;
+    const feedback = mg.querySelector('.mg-feedback');
+    const opts = Array.from(mg.querySelectorAll('.mg-opt'));
+    let done = false;
+
+    function showFeedback(text){
+      feedback.textContent = text;
+      feedback.classList.add('show');
+    }
+    function reward(){
+      if (done) return;
+      done = true;
+      game.correctAnswers += 1;
+      addXP(10, 'minigame');
+    }
+
+    if (type === 'direcao' || type === 'codigo'){
+      const correct = MG_CORRECT[id];
+      opts.forEach(opt => {
+        opt.addEventListener('click', () => {
+          if (done) return;
+          const key = type === 'direcao' ? opt.dataset.mgDir : Number(opt.dataset.mgIdx);
+          const isCorrect = key === correct;
+          if (isCorrect){
+            opt.classList.add('correct');
+            showFeedback(MG_FEEDBACKS[id][key]);
+            reward();
+            opts.forEach(o => { if (o !== opt) o.disabled = true; });
+          } else {
+            opt.classList.add('wrong');
+            opt.disabled = true;
+            showFeedback(MG_FEEDBACKS[id][key]);
+          }
+        });
+      });
+    }
+
+    if (type === 'ordem'){
+      let next = 1;
+      opts.forEach(opt => {
+        opt.addEventListener('click', () => {
+          if (done) return;
+          if (opt.classList.contains('picked')) return;
+          const ordem = Number(opt.dataset.mgOrdem);
+          if (ordem === next){
+            opt.classList.add('picked');
+            opt.dataset.picked = String(next);
+            next += 1;
+            if (next > opts.length){
+              showFeedback('Perfeito! O jogo está montado na ordem certa: criar, mover, comer e verificar. Agora é só jogar. 🐍');
+              reward();
+            } else {
+              showFeedback('Passo ' + (next - 1) + ' de ' + opts.length + ' certo — continue na ordem!');
+            }
+          } else {
+            showFeedback('Ordem errada — a sequência recomeça. Lembre-se: primeiro o jogo precisa existir (criar a cobra e zerar o placar).');
+            opts.forEach(o => { o.classList.remove('picked'); delete o.dataset.picked; });
+            next = 1;
+          }
+        });
+      });
+    }
+  });
+
+  // =========================================================
+  // ===== LINKS "APROFUNDE-SE" (troca de curso + capítulo) =====
+  // =========================================================
+  // Os IDs de capítulo se repetem entre os cursos, então o link não
+  // usa só o hash: troca o curso e rola até a seção dentro do app certo.
+  root.querySelectorAll('a[data-curso-link]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const course = a.dataset.cursoLink;
+      const target = a.dataset.capitulo;
+      window.switchCourse(course);
+      const app = document.getElementById('app-' + course);
+      const section = app ? app.querySelector('#' + target) : null;
+      setTimeout(() => {
+        if (section) section.scrollIntoView();
+        try { history.replaceState(null, '', '#' + target); } catch(err){}
+      }, 30);
+    });
+  });
+
+  // runCode/copyCode are already wired via inline onclick="" attributes on the buttons.
+  // botão "ver uma solução possível" dos desafios práticos
+  root.querySelectorAll('.solution-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const box = btn.nextElementSibling;
+      const isHidden = box.hidden;
+      box.hidden = !isHidden;
+      btn.textContent = isHidden ? 'Ocultar solução' : 'Ver uma solução possível';
+    });
+  });
+
+  // ===== Progress + groups =====
+  const boxes = root.querySelectorAll('.marker-done input');
+  const fill = root.querySelector('#progressFill');
+  const label = root.querySelector('#progressLabel');
+  const ringFg = root.querySelector('#ringFg');
+  const ringPct = root.querySelector('#ringPct');
+  const RING_CIRC = 113;
+  const groups = root.querySelectorAll('.navgroup');
+
+  function updateProgress(save){
+    const total = boxes.length;
+    let done = 0;
+    boxes.forEach(b => {
+      const key = b.dataset.mark;
+      const wasDone = !!progress[key];
+      if (save) progress[key] = b.checked;
+      if (progress[key]) { b.checked = true; done++; }
+      if (save && b.checked && !wasDone){
+        game.chaptersDone += 1;
+        addXP(25, 'chapter');
+      }
+      const navlink = root.querySelector('.navlink[data-target="'+key+'"]');
+      if (navlink) navlink.classList.toggle('done', !!progress[key]);
+    });
+    const pct = Math.round(done/total*100);
+    fill.style.width = pct + '%';
+    label.textContent = done + ' de ' + total + ' lições concluídas';
+    ringFg.style.strokeDashoffset = RING_CIRC - (RING_CIRC * pct/100);
+    ringPct.textContent = pct + '%';
+
+    groups.forEach(g => {
+      const links = g.querySelectorAll('.navlink');
+      const doneCount = Array.from(links).filter(l => progress[l.dataset.target]).length;
+      g.querySelector('.gcount').textContent = doneCount + '/' + links.length;
+      g.querySelector('.gprogress-fill').style.width = (doneCount/links.length*100) + '%';
+    });
+  }
+  // recompute chaptersDone from stored progress on load (without granting XP again)
+  game.chaptersDone = Object.values(progress).filter(Boolean).length;
+  boxes.forEach(b => b.addEventListener('change', () => { updateProgress(true); saveJSON(STORAGE_KEY, progress); showToast('Progresso salvo'); }));
+  updateProgress(false);
+
+  root.querySelector('#resetBtn').addEventListener('click', () => {
+    if(!confirm('Reiniciar todo o progresso salvo?')) return;
+    progress = {};
+    boxes.forEach(b => b.checked = false);
+    saveJSON(STORAGE_KEY, progress);
+    updateProgress(false);
+    showToast('Progresso reiniciado');
+  });
+
+  // ===== Favorites =====
+  function applyFavorites(){
+    root.querySelectorAll('.star[data-star]').forEach(s => s.classList.toggle('on', !!favorites[s.dataset.star]));
+    root.querySelectorAll('.topic-star[data-star-target]').forEach(s => s.classList.toggle('on', !!favorites[s.dataset.starTarget]));
+  }
+  function toggleFavorite(key){
+    favorites[key] = !favorites[key];
+    saveJSON(FAV_KEY, favorites);
+    applyFavorites();
+    game.usedFavorite = true;
+    saveGame();
+    checkAchievements();
+  }
+  root.querySelectorAll('.star[data-star]').forEach(s => {
+    s.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(s.dataset.star); });
+  });
+  root.querySelectorAll('.topic-star[data-star-target]').forEach(s => {
+    s.addEventListener('click', () => toggleFavorite(s.dataset.starTarget));
+  });
+  applyFavorites();
+
+  let favOnly = false;
+  root.querySelector('#favBtn').addEventListener('click', function(){
+    favOnly = !favOnly;
+    this.classList.toggle('active', favOnly);
+    root.querySelectorAll('.navlink').forEach(l => {
+      const key = l.dataset.target;
+      l.classList.toggle('hidden', favOnly && !favorites[key]);
+    });
+    groups.forEach(g => {
+      const visible = g.querySelectorAll('.navlink:not(.hidden)').length;
+      g.classList.toggle('hidden', favOnly && visible === 0);
+      if (favOnly) g.classList.remove('collapsed');
+    });
+  });
+
+  // ===== Collapsible groups =====
+  groups.forEach(g => {
+    const key = g.dataset.group;
+    if (collapsed[key]) g.classList.add('collapsed');
+    g.querySelector('.navgroup-head').addEventListener('click', () => {
+      g.classList.toggle('collapsed');
+      collapsed[key] = g.classList.contains('collapsed');
+      saveJSON(COLLAPSE_KEY, collapsed);
+    });
+  });
+
+  // ===== Active link / breadcrumb / last visited =====
+  const links = root.querySelectorAll('.navlink');
+  const sections = root.querySelectorAll('section.topic');
+  const crumbGroup = root.querySelector('#crumbGroup');
+  const crumbChap = root.querySelector('#crumbChap');
+  const continueBtn = root.querySelector('#continueBtn');
+  const continueChap = root.querySelector('#continueChap');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const id = entry.target.id;
+        links.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+        crumbGroup.textContent = entry.target.dataset.group;
+        crumbChap.textContent = entry.target.dataset.title;
+        saveJSON(LAST_KEY, { id: id, title: entry.target.dataset.title });
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  const lastVisited = loadJSON(LAST_KEY);
+  if (lastVisited && lastVisited.id){
+    continueChap.textContent = lastVisited.title;
+    continueBtn.classList.add('show');
+    continueBtn.addEventListener('click', () => { window.location.hash = lastVisited.id; });
+  }
+
+  // ===== Search filter (sidebar) =====
+  const searchbox = root.querySelector('#searchbox');
+  searchbox.addEventListener('input', () => {
+    const q = searchbox.value.trim().toLowerCase();
+    if (q.length > 0 && !game.usedSearch){ game.usedSearch = true; saveGame(); checkAchievements(); }
+    links.forEach(l => {
+      const text = l.textContent.toLowerCase();
+      const passFav = !favOnly || favorites[l.dataset.target];
+      l.classList.toggle('hidden', (q.length > 0 && !text.includes(q)) || !passFav);
+    });
+    groups.forEach(g => {
+      const visible = g.querySelectorAll('.navlink:not(.hidden)').length;
+      g.classList.toggle('hidden', visible === 0);
+      if (q.length > 0) g.classList.remove('collapsed');
+    });
+  });
+
+  // ===== Command palette =====
+  const allChapters = Array.from(sections).map(s => ({ id: s.id, title: s.dataset.title, group: s.dataset.group }));
+  const paletteOverlay = root.querySelector('#paletteOverlay');
+  const paletteInput = root.querySelector('#paletteInput');
+  const paletteResults = root.querySelector('#paletteResults');
+  let paletteSel = 0;
+  let paletteFiltered = allChapters;
+
+  function renderPalette(){
+    const q = paletteInput.value.trim().toLowerCase();
+    paletteFiltered = allChapters.filter(c => c.title.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
+    if (paletteFiltered.length === 0){
+      paletteResults.innerHTML = '<div class="palette-empty">Nenhum capítulo encontrado.</div>';
+      return;
+    }
+    paletteSel = Math.min(paletteSel, paletteFiltered.length - 1);
+    paletteResults.innerHTML = paletteFiltered.map((c, i) => {
+      const idx = allChapters.indexOf(c);
+      const num = String(idx).padStart(2,'0');
+      return '<div class="palette-item'+(i===paletteSel?' sel':'')+'" data-id="'+c.id+'" data-i="'+i+'"><span class="pi-idx">'+num+'</span><span>'+c.title+'</span><span class="pi-group">'+c.group+'</span></div>';
+    }).join('');
+  }
+
+  function openPalette(){
+    paletteOverlay.classList.add('show');
+    paletteInput.value = '';
+    paletteSel = 0;
+    renderPalette();
+    setTimeout(() => paletteInput.focus(), 30);
+  }
+  function closePalette(){ paletteOverlay.classList.remove('show'); }
+  function goToChapter(id){ window.location.hash = id; closePalette(); }
+
+  root.querySelector('#paletteBtn').addEventListener('click', openPalette);
+  root.querySelector('#paletteBtnHero').addEventListener('click', openPalette);
+  root.querySelector('#paletteBtnMobile').addEventListener('click', openPalette);
+  paletteOverlay.addEventListener('click', (e) => { if (e.target === paletteOverlay) closePalette(); });
+  paletteInput.addEventListener('input', renderPalette);
+  paletteResults.addEventListener('click', (e) => {
+    const item = e.target.closest('.palette-item');
+    if (item) goToChapter(item.dataset.id);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (window.__activeCourse !== 'snake') return;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      paletteOverlay.classList.contains('show') ? closePalette() : openPalette();
+      return;
+    }
+    if (e.key === 'Escape'){
+      closeModal('achModal'); closeModal('statsModal'); closeModal('certModal');
+    }
+    if (paletteOverlay.classList.contains('show')){
+      if (e.key === 'Escape'){ closePalette(); }
+      else if (e.key === 'ArrowDown'){ e.preventDefault(); paletteSel = Math.min(paletteSel+1, paletteFiltered.length-1); renderPalette(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); paletteSel = Math.max(paletteSel-1, 0); renderPalette(); }
+      else if (e.key === 'Enter'){ e.preventDefault(); if (paletteFiltered[paletteSel]) goToChapter(paletteFiltered[paletteSel].id); }
+      return;
+    }
+    if (e.key === '/' && document.activeElement.tagName !== 'INPUT'){
+      e.preventDefault(); searchbox.focus();
+    }
+  });
+
+  // ===== Mobile menu =====
+  const hamburger = root.querySelector('#hamburger');
+  const sidenav = root.querySelector('#sidenav');
+  const overlay = root.querySelector('#overlay');
+  function closeMenu(){ sidenav.classList.remove('open'); overlay.classList.remove('show'); }
+  hamburger.addEventListener('click', () => { sidenav.classList.toggle('open'); overlay.classList.toggle('show'); });
+  overlay.addEventListener('click', closeMenu);
+  links.forEach(l => l.addEventListener('click', closeMenu));
+
+  // ===== Top scroll progress bar =====
+  const scrollbar = root.querySelector('#scrollbar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    scrollbar.style.width = scrolled + '%';
+  });
+
+  // expõe os executores deste curso para o despachante global (botões onclick="runCode(this)")
+  (window.__courseRunners = window.__courseRunners || {})['snake'] = { run: runCode, copy: copyCode };
+
+})();
+} catch(e) { console.error('Erro ao iniciar curso snake:', e); }
+
+  // ===================== LIÇÃO DO DIA / AVALIAÇÕES / Q&A =====================
+  // App próprio do curso externo (mesmo padrão dos demais cursos): lição diária
+  // sorteada pela data, streak e XP de aprendizado próprios (chaves
+  // curso_licao_dia_* / curso_xp_aprendizado), avaliação por capítulo e Q&A.
+  // Nada aqui usa o Supabase do jogo nem as moedas/XP do jogo.
+try {
+(function(){
+  const root = document.getElementById('app-licao-dia');
+  const LD_DONE_KEY = 'curso_licao_dia_concluidas';
+  const LD_XP_KEY = 'curso_xp_aprendizado';
+  const LD_PROG_KEY = 'curso_licao_dia_progresso';
+  const LD_FAV_KEY = 'curso_licao_dia_favoritos';
+  const LD_AVAL_KEY = 'curso_avaliacoes';
+  const LD_DUVIDAS_KEY = 'curso_licao_dia_duvidas';
+  const LD_COLLAPSE_KEY = 'curso_licao_dia_grupos_colapsados';
+  const LD_LAST_KEY = 'curso_licao_dia_ultima_secao';
+  const THEME_KEY = 'curso_licao_dia_tema';
+  const FONT_KEY = 'curso_licao_dia_fonte';
+  const XP_POR_LICAO = 20;
+  const XP_POR_NIVEL = 100;
+
+  function loadJSON(key){ try{ return JSON.parse(localStorage.getItem(key)) || {}; }catch(e){ return {}; } }
+  function loadArr(key){ try{ const v = JSON.parse(localStorage.getItem(key)); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
+  function saveJSON(key, data){ try{ localStorage.setItem(key, JSON.stringify(data)); }catch(e){} }
+
+  let progress = loadJSON(LD_PROG_KEY);
+  let favorites = loadJSON(LD_FAV_KEY);
+  let collapsed = loadJSON(LD_COLLAPSE_KEY);
+
+  function showToast(msg){
+    const t = root.querySelector('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove('show'), 1600);
+  }
+
+  function copyCode(btn){
+    const pre = btn.closest('.codeblock').querySelector('pre');
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'copiado!';
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+  }
+
+  // =========================================================
+  // ===== TEMA (claro / escuro) ================================
+  // =========================================================
+  const themeBtn = root.querySelector('#themeBtn');
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
+    themeBtn.textContent = theme === 'light' ? '🌞 tema' : '🌓 tema';
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  themeBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // =========================================================
+  // ===== TAMANHO DA FONTE =====================================
+  // =========================================================
+  const FONT_SIZES = [14, 15, 16, 17, 18, 19, 20];
+  let fontIdx = parseInt(localStorage.getItem(FONT_KEY), 10);
+  if (isNaN(fontIdx) || fontIdx < 0 || fontIdx >= FONT_SIZES.length) fontIdx = 2; // 16px padrão
+  function applyFontSize(){
+    document.documentElement.style.fontSize = FONT_SIZES[fontIdx] + 'px';
+    localStorage.setItem(FONT_KEY, String(fontIdx));
+  }
+  applyFontSize();
+  root.querySelector('#fontDecBtn').addEventListener('click', () => { fontIdx = Math.max(0, fontIdx - 1); applyFontSize(); });
+  root.querySelector('#fontIncBtn').addEventListener('click', () => { fontIdx = Math.min(FONT_SIZES.length - 1, fontIdx + 1); applyFontSize(); });
+
+  // =========================================================
+  // ===== DATA: local + conferência com servidor ==============
+  // =========================================================
+  // Sem Supabase e sem backend próprio: tenta conferir a data com
+  // servidores públicos de horário (worldtimeapi.org, timeapi.io). Sem internet, usa a
+  // data do dispositivo e registra a limitação na própria página.
+  function pad(n){ return String(n).padStart(2, '0'); }
+  function keyFromDate(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function dateFromKey(key){
+    const p = key.split('-').map(Number);
+    return new Date(p[0], (p[1] || 1) - 1, p[2] || 1);
+  }
+  function addDays(key, n){
+    const d = dateFromKey(key);
+    d.setDate(d.getDate() + n);
+    return keyFromDate(d);
+  }
+  function localKey(){ return keyFromDate(new Date()); }
+  function formatKeyBR(key){
+    try {
+      return dateFromKey(key).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch(e){ return key; }
+  }
+
+  let resolvedKey = localKey();
+  let dateSource = 'dispositivo'; // 'dispositivo' | 'servidor'
+  let serverDateTried = false;
+  let serverDateKey = null;
+  function fetchWithTimeout(url, ms){
+    let timer = null;
+    let ctrl = null;
+    try {
+      if (typeof AbortController !== 'undefined'){ ctrl = new AbortController(); timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, ms); }
+    } catch(e){}
+    const opts = ctrl ? { signal: ctrl.signal } : {};
+    return fetch(url, opts)
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(() => null)
+      .then(j => { if (timer) clearTimeout(timer); return j; });
+  }
+  function dateKeyFromISO(dt){
+    const m = dt && String(dt).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? (m[1] + '-' + m[2] + '-' + m[3]) : null;
+  }
+  function fetchServerDate(){
+    if (serverDateTried) return Promise.resolve(serverDateKey);
+    serverDateTried = true;
+    if (typeof fetch !== 'function') return Promise.resolve(null);
+    // Dois servidores públicos de horário (sem chave, sem conta): tenta o
+    // primeiro e, se falhar, o segundo. Se ambos falharem, vale a data local.
+    return fetchWithTimeout('https://worldtimeapi.org/api/timezone/America/Sao_Paulo', 4000)
+      .then(j => {
+        const k = j ? dateKeyFromISO(j.datetime || j.utc_datetime) : null;
+        if (k) return k;
+        return fetchWithTimeout('https://timeapi.io/api/time/current/zone?timeZone=America/Sao_Paulo', 4000)
+          .then(j2 => {
+            if (!j2) return null;
+            if (j2.dateTime) return dateKeyFromISO(j2.dateTime);
+            if (j2.year && j2.month && j2.day){
+              return j2.year + '-' + pad(j2.month) + '-' + pad(j2.day);
+            }
+            return null;
+          });
+      })
+      .then(k => { serverDateKey = k; return k; })
+      .catch(() => null);
+  }
+
+  // =========================================================
+  // ===== SORTEIO DETERMINÍSTICO PELA DATA =====================
+  // =========================================================
+  // A mesma data sempre sorteia a mesma lição, em qualquer navegador.
+  function hashStr(s){
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(seed){
+    let a = seed >>> 0;
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const COURSE_LABELS = { python: 'Python', html: 'HTML', css: 'CSS', js: 'JavaScript', java: 'Java', snake: 'Curso Snake' };
+  const allChapters = Array.from(document.querySelectorAll('.course-app section.topic')).map(s => {
+    const app = s.closest('.course-app');
+    return { id: s.id, titulo: s.dataset.title || s.id, grupo: s.dataset.group || '', curso: app ? app.dataset.course : '' };
+  }).filter(c => c.curso && c.curso !== 'licao-dia');
+  const langChapters = allChapters.filter(c => c.curso !== 'snake'); // 90 capítulos
+  const snakeLessons = allChapters.filter(c => c.curso === 'snake'); // 8 lições
+
+  const DESAFIOS_CODIGO = [
+    { titulo: 'Contar maçãs', desc: 'A cobra comeu 3 maçãs, uma de cada vez. Quantas maçãs ela comeu no total? Some 1 ao contador 3 vezes e mostre o resultado.',
+      codigo: 'let macas = 0;\nmacas = macas + 1;\nmacas = macas + 1;\nmacas = macas + 1;\nconsole.log(macas);',
+      saida: '3',
+      solucao: 'let macas = 0;\nmacas = macas + 1;\nmacas = macas + 1;\nmacas = macas + 1;\nconsole.log(macas); // 3' },
+    { titulo: 'Dobrar os pontos', desc: 'Cada maçã vale 10 pontos, e você pegou um bônus que dobra o placar. Quanto vale o placar depois do bônus?',
+      codigo: 'let pontos = 10;\npontos = pontos * 2;\nconsole.log(pontos);',
+      saida: '20',
+      solucao: 'let pontos = 10;\npontos = pontos * 2;\nconsole.log(pontos); // 20' },
+    { titulo: 'Mover para a direita', desc: 'A cobra está na posição x = 5 e anda 2 passos para a direita. Em qual posição x ela termina?',
+      codigo: 'let x = 5;\nx = x + 1;\nx = x + 1;\nconsole.log("x = " + x);',
+      saida: 'x = 7',
+      solucao: 'let x = 5;\nx = x + 1;\nx = x + 1;\nconsole.log("x = " + x); // x = 7' },
+    { titulo: 'Vidas restantes', desc: 'Você começou com 3 vidas e perdeu 1 ao bater na parede. Quantas vidas restam?',
+      codigo: 'let vidas = 3;\nvidas = vidas - 1;\nconsole.log(vidas);',
+      saida: '2',
+      solucao: 'let vidas = 3;\nvidas = vidas - 1;\nconsole.log(vidas); // 2' },
+    { titulo: 'Tamanho da cobra', desc: 'O corpo da cobra é uma lista. Quantos pedaços ela tem agora?',
+      codigo: 'let corpo = ["cabeca", "corpo", "corpo"];\nconsole.log(corpo.length);',
+      saida: '3',
+      solucao: 'let corpo = ["cabeca", "corpo", "corpo"];\nconsole.log(corpo.length); // 3' },
+    { titulo: 'Subir de nível', desc: 'A cada 100 pontos você sobe 1 nível, começando no nível 1. Com 100 pontos, em qual nível você está?',
+      codigo: 'let pontos = 100;\nlet nivel = pontos / 100 + 1;\nconsole.log("Nivel " + nivel);',
+      saida: 'Nivel 2',
+      solucao: 'let pontos = 100;\nlet nivel = pontos / 100 + 1;\nconsole.log("Nivel " + nivel); // Nivel 2' },
+    { titulo: 'Mudar de direção', desc: 'A cobra ia para a direita e você apertou para cima. Qual é a direção dela agora?',
+      codigo: 'let direcao = "direita";\ndirecao = "cima";\nconsole.log(direcao);',
+      saida: 'cima',
+      solucao: 'let direcao = "direita";\ndirecao = "cima";\nconsole.log(direcao); // cima' }
+  ];
+
+  const TIPOS = [
+    { id: 'revisar', rotulo: '📖 REVISAR CAPÍTULO', verbo: 'Revisar' },
+    { id: 'quiz', rotulo: '❓ RESPONDER QUIZ', verbo: 'Quiz' },
+    { id: 'codigo', rotulo: '💻 DESAFIO DE CÓDIGO', verbo: 'Código' },
+    { id: 'ler-snake', rotulo: '🐍 LER LIÇÃO SNAKE', verbo: 'Ler' },
+    { id: 'pratica', rotulo: '🧩 DESAFIO PRÁTICO', verbo: 'Prática' }
+  ];
+
+  function sortearLicao(dateKey){
+    const rng = mulberry32(hashStr('licao-dia:' + dateKey));
+    const tipo = TIPOS[Math.floor(rng() * TIPOS.length)];
+    if (tipo.id === 'codigo'){
+      const d = DESAFIOS_CODIGO[Math.floor(rng() * DESAFIOS_CODIGO.length)];
+      return { tipo: tipo.id, rotulo: tipo.rotulo, titulo: 'Desafio de código: ' + d.titulo, desc: d.desc, alvo: null, desafio: d };
+    }
+    if (tipo.id === 'ler-snake'){
+      const alvo = snakeLessons[Math.floor(rng() * snakeLessons.length)];
+      return { tipo: tipo.id, rotulo: tipo.rotulo, titulo: 'Ler: ' + alvo.titulo, desc: 'Leia a lição do Curso Snake e faça o teste rápido de 2 perguntas no final dela. Depois volte aqui e conclua a lição do dia.', alvo: alvo, desafio: null };
+    }
+    const alvo = langChapters[Math.floor(rng() * langChapters.length)];
+    if (tipo.id === 'quiz'){
+      return { tipo: tipo.id, rotulo: tipo.rotulo, titulo: 'Quiz: ' + alvo.titulo, desc: 'Abra o capítulo e responda o teste rápido no final dele. Depois volte aqui e conclua a lição do dia.', alvo: alvo, desafio: null };
+    }
+    if (tipo.id === 'pratica'){
+      return { tipo: tipo.id, rotulo: tipo.rotulo, titulo: 'Desafio prático: ' + alvo.titulo, desc: 'Abra o capítulo e faça o desafio prático dele. Depois volte aqui e conclua a lição do dia.', alvo: alvo, desafio: null };
+    }
+    return { tipo: tipo.id, rotulo: tipo.rotulo, titulo: 'Revisar: ' + alvo.titulo, desc: 'Releia o capítulo com calma, rode o exemplo com o botão Executar e refaça o quiz. Depois volte aqui e conclua a lição do dia.', alvo: alvo, desafio: null };
+  }
+
+  // =========================================================
+  // ===== XP DE APRENDIZADO / STREAK ===========================
+  // =========================================================
+  let ld = Object.assign({ xp: 0, streak: 0, lastDate: null, totalDias: 0 }, loadJSON(LD_XP_KEY));
+  function levelFor(xp){ return Math.floor(xp / XP_POR_NIVEL) + 1; }
+  function saveLd(){ saveJSON(LD_XP_KEY, ld); }
+
+  const levelVal = root.querySelector('#levelVal');
+  const xpVal = root.querySelector('#xpVal');
+  const xpBarFill = root.querySelector('#xpBarFill');
+  const streakVal = root.querySelector('#streakVal');
+  const ringFg = root.querySelector('#ringFg');
+  const ringPct = root.querySelector('#ringPct');
+  const progressFill = root.querySelector('#progressFill');
+  const progressLabel = root.querySelector('#progressLabel');
+
+  const boxes = root.querySelectorAll('.marker-done input');
+  const groups = root.querySelectorAll('.navgroup');
+  function updateProgress(save){
+    const total = boxes.length;
+    let done = 0;
+    boxes.forEach(b => {
+      const key = b.dataset.mark;
+      if (save) progress[key] = b.checked;
+      if (progress[key]) { b.checked = true; done++; }
+      const navlink = root.querySelector('.navlink[data-target="' + key + '"]');
+      if (navlink) navlink.classList.toggle('done', !!progress[key]);
+    });
+    const pct = total ? Math.round(done / total * 100) : 0;
+    progressFill.style.width = pct + '%';
+    progressLabel.textContent = done + ' de ' + total + ' seções concluídas';
+    ringFg.style.strokeDashoffset = 113 - (113 * pct / 100);
+    ringPct.textContent = pct + '%';
+    groups.forEach(g => {
+      const links = g.querySelectorAll('.navlink');
+      const doneCount = Array.from(links).filter(l => progress[l.dataset.target]).length;
+      g.querySelector('.gcount').textContent = doneCount + '/' + links.length;
+      g.querySelector('.gprogress-fill').style.width = (doneCount / links.length * 100) + '%';
+    });
+  }
+  function updateHud(){
+    levelVal.textContent = levelFor(ld.xp);
+    xpVal.textContent = ld.xp + ' XP';
+    xpBarFill.style.width = (ld.xp % XP_POR_NIVEL) + '%';
+    streakVal.textContent = '🔥 ' + ld.streak + 'd';
+    streakVal.classList.toggle('sl-zero', ld.streak === 0);
+    updateProgress(false);
+  }
+
+  // =========================================================
+  // ===== RENDER DA LIÇÃO DO DIA ===============================
+  // =========================================================
+  const ldDate = root.querySelector('#ldDate');
+  const ldType = root.querySelector('#ldType');
+  const ldTitle = root.querySelector('#ldTitle');
+  const ldDesc = root.querySelector('#ldDesc');
+  const ldBody = root.querySelector('#ldBody');
+  const ldDoneBtn = root.querySelector('#ldDoneBtn');
+  const ldDoneTag = root.querySelector('#ldDoneTag');
+  const ldStatus = root.querySelector('#ldStatus');
+  const ldDek = root.querySelector('#ldDek');
+  const continueChap = root.querySelector('#continueChap');
+  let licaoHoje = null;
+
+  function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function setStatus(msg, kind){
+    ldStatus.textContent = msg || '';
+    ldStatus.className = 'ld-status' + (kind ? ' ' + kind : '');
+  }
+
+  function renderDaily(){
+    licaoHoje = sortearLicao(resolvedKey);
+    const fonteTxt = dateSource === 'servidor' ? 'data conferida com o servidor' : 'data do dispositivo (sem conferência com servidor)';
+    ldDate.textContent = formatKeyBR(resolvedKey) + ' · ' + fonteTxt;
+    ldType.textContent = licaoHoje.rotulo;
+    ldTitle.textContent = licaoHoje.titulo;
+    ldDesc.textContent = licaoHoje.desc;
+    ldDek.textContent = 'Seu desafio de ' + formatKeyBR(resolvedKey) + '.';
+    continueChap.textContent = licaoHoje.titulo;
+    if (licaoHoje.alvo){
+      const a = licaoHoje.alvo;
+      ldBody.innerHTML =
+        '<div class="callout"><b>Capítulo:</b> ' + esc(COURSE_LABELS[a.curso] || a.curso) + ' · ' + esc(a.titulo) +
+        ' — <a href="#" data-curso-link="' + esc(a.curso) + '" data-capitulo="' + esc(a.id) + '">abrir o capítulo →</a></div>';
+    } else if (licaoHoje.desafio){
+      const d = licaoHoje.desafio;
+      ldBody.innerHTML =
+        '<div class="codeblock" data-cbid="ld-codigo">' +
+        '<div class="cb-top"><span class="cb-title">desafio-do-dia.js</span>' +
+        '<div class="cb-actions"><button class="cb-btn run" onclick="runCode(this)">▶ executar</button><button class="cb-btn" onclick="copyCode(this)">copiar</button></div>' +
+        '</div>' +
+        '<pre class="code-editor" contenteditable="true" spellcheck="false">' + esc(d.codigo) + '</pre>' +
+        '</div>' +
+        '<div class="out"><span class="lbl">SAÍDA ESPERADA</span>' + esc(d.saida) + '</div>' +
+        '<button class="solution-toggle" type="button">Ver uma solução possível</button>' +
+        '<div class="solution-box" hidden><pre>' + esc(d.solucao) + '</pre></div>';
+    } else {
+      ldBody.innerHTML = '';
+    }
+    refreshDoneState();
+  }
+
+  function refreshDoneState(){
+    const done = loadJSON(LD_DONE_KEY);
+    const jaFeita = !!done[resolvedKey];
+    ldDoneTag.classList.toggle('show', jaFeita);
+    ldDoneBtn.disabled = jaFeita;
+    ldDoneBtn.textContent = jaFeita ? '✓ Lição de hoje concluída' : '✅ Concluir lição do dia (+20 XP)';
+    if (jaFeita){
+      setStatus('Você já concluiu a lição de hoje. Volte amanhã para a próxima! Streak atual: ' + ld.streak + ' dia(s).', 'ok');
+    } else if (ld.lastDate && resolvedKey < ld.lastDate){
+      setStatus('Atenção: a data atual (' + resolvedKey + ') é anterior à última lição registrada (' + ld.lastDate + '). Confira o relógio do dispositivo — a conclusão fica bloqueada até a data voltar ao normal.', 'warn');
+      ldDoneBtn.disabled = true;
+    } else {
+      setStatus('');
+    }
+  }
+
+  ldDoneBtn.addEventListener('click', () => {
+    if (ldDoneBtn.disabled) return;
+    const done = loadJSON(LD_DONE_KEY);
+    if (done[resolvedKey]){
+      setStatus('Você já concluiu a lição de hoje.', 'ok');
+      refreshDoneState();
+      return;
+    }
+    // Proteção contra data retroativa: nunca aceitar um dia anterior ao último registrado.
+    if (ld.lastDate && resolvedKey < ld.lastDate){
+      setStatus('A data atual é anterior à última lição registrada. Confira o relógio do dispositivo.', 'warn');
+      return;
+    }
+    const yesterday = addDays(resolvedKey, -1);
+    ld.streak = (ld.lastDate === yesterday) ? ld.streak + 1 : 1;
+    ld.lastDate = resolvedKey;
+    ld.xp += XP_POR_LICAO;
+    ld.totalDias += 1;
+    done[resolvedKey] = { tipo: licaoHoje ? licaoHoje.tipo : null, alvo: licaoHoje && licaoHoje.alvo ? licaoHoje.alvo.id : null, titulo: licaoHoje ? licaoHoje.titulo : '', xp: XP_POR_LICAO };
+    saveJSON(LD_DONE_KEY, done);
+    saveLd();
+    updateHud();
+    refreshDoneState();
+    showToast('Lição do dia concluída! +' + XP_POR_LICAO + ' XP');
+    setStatus('Parabéns! Lição de hoje concluída: +' + XP_POR_LICAO + ' XP. Streak: ' + ld.streak + ' dia(s) — volte amanhã para manter a sequência.', 'ok');
+  });
+
+  // Links "abrir o capítulo" e "ver solução" dentro do cartão do dia (delegação).
+  ldBody.addEventListener('click', (e) => {
+    const link = e.target.closest ? e.target.closest('a[data-curso-link]') : null;
+    if (link){
+      e.preventDefault();
+      const course = link.dataset.cursoLink;
+      const target = link.dataset.capitulo;
+      window.switchCourse(course);
+      const app = document.getElementById('app-' + course);
+      const section = app ? app.querySelector('#' + target) : null;
+      setTimeout(() => { if (section) section.scrollIntoView(); }, 30);
+      return;
+    }
+    const solBtn = e.target.closest ? e.target.closest('.solution-toggle') : null;
+    if (solBtn){
+      const box = solBtn.nextElementSibling;
+      const isHidden = box.hidden;
+      box.hidden = !isHidden;
+      solBtn.textContent = isHidden ? 'Ocultar solução' : 'Ver uma solução possível';
+    }
+  });
+
+  // Avaliar a lição de hoje: vai para a seção de avaliações já com o capítulo certo.
+  root.querySelector('#ldRateBtn').addEventListener('click', () => {
+    const sec = root.querySelector('#licao-dia-avaliacoes');
+    if (sec) sec.scrollIntoView();
+    if (licaoHoje && licaoHoje.alvo){
+      evalCourse.value = licaoHoje.alvo.curso;
+      popularCapitulos(licaoHoje.alvo.id);
+      setEvalStatus('Avaliando: ' + licaoHoje.alvo.titulo);
+    } else {
+      setEvalStatus('Escolha o curso e o capítulo que você quer avaliar.');
+    }
+  });
+
+  renderDaily();
+  updateHud();
+  // Confere a data com o servidor em segundo plano; se for outro dia, sorteia de novo.
+  fetchServerDate().then(k => {
+    if (k && k !== resolvedKey){
+      resolvedKey = k;
+      dateSource = 'servidor';
+      renderDaily();
+      updateHud();
+      setStatus('A data do dispositivo estava diferente da do servidor — a lição foi ajustada para a data do servidor (' + k + ').', 'warn');
+    } else if (k){
+      dateSource = 'servidor';
+      renderDaily();
+      updateHud();
+    }
+    // sem internet / sem fetch: mantém a data do dispositivo e o aviso já está no cartão.
+  });
+
+  // =========================================================
+  // ===== AVALIAÇÃO POR CAPÍTULO ===============================
+  // =========================================================
+  const evalCourse = root.querySelector('#evalCourse');
+  const evalChapter = root.querySelector('#evalChapter');
+  const evalDiffBox = root.querySelector('#evalDiff');
+  const evalComment = root.querySelector('#evalComment');
+  const evalStatus = root.querySelector('#evalStatus');
+  const evalSummary = root.querySelector('#evalSummary');
+  const evalList = root.querySelector('#evalList');
+  let avaliacoes = loadJSON(LD_AVAL_KEY);
+  let diffSel = null;
+
+  function setEvalStatus(msg, kind){
+    evalStatus.textContent = msg || '';
+    evalStatus.className = 'ld-status' + (kind ? ' ' + kind : '');
+  }
+
+  function popularCapitulos(selectedId){
+    const curso = evalCourse.value;
+    const caps = allChapters.filter(c => c.curso === curso);
+    evalChapter.innerHTML = caps.map((c, i) => {
+      const num = String(i).padStart(2, '0');
+      return '<option value="' + esc(c.id) + '">' + num + ' · ' + esc(c.titulo) + '</option>';
+    }).join('');
+    if (selectedId && caps.some(c => c.id === selectedId)) evalChapter.value = selectedId;
+    carregarAvaliacaoSelecionada();
+  }
+
+  function carregarAvaliacaoSelecionada(){
+    const id = evalChapter.value;
+    const av = avaliacoes[id];
+    if (av){
+      diffSel = av.dificuldade;
+      evalComment.value = av.comentario || '';
+      setEvalStatus('Você já avaliou este capítulo como "' + rotuloDiff(av.dificuldade) + '" em ' + av.data + '. Salvar de novo substitui a avaliação.');
+    } else {
+      diffSel = null;
+      evalComment.value = '';
+      setEvalStatus('');
+    }
+    aplicarDiffSel();
+  }
+
+  function rotuloDiff(d){ return d === 'facil' ? 'Fácil' : d === 'medio' ? 'Médio' : 'Difícil'; }
+
+  function aplicarDiffSel(){
+    evalDiffBox.querySelectorAll('.diff-btn').forEach(b => {
+      b.classList.toggle('sel-' + b.dataset.diff, diffSel === b.dataset.diff);
+    });
+  }
+
+  evalDiffBox.querySelectorAll('.diff-btn').forEach(b => {
+    b.addEventListener('click', () => { diffSel = b.dataset.diff; aplicarDiffSel(); setEvalStatus(''); });
+  });
+  evalCourse.addEventListener('change', () => popularCapitulos(null));
+  evalChapter.addEventListener('change', carregarAvaliacaoSelecionada);
+
+  root.querySelector('#evalSaveBtn').addEventListener('click', () => {
+    const id = evalChapter.value;
+    if (!id){ setEvalStatus('Escolha um capítulo primeiro.', 'warn'); return; }
+    if (!diffSel){ setEvalStatus('Escolha a dificuldade: Fácil, Médio ou Difícil.', 'warn'); return; }
+    const cap = allChapters.find(c => c.id === id);
+    avaliacoes[id] = {
+      curso: evalCourse.value,
+      titulo: cap ? cap.titulo : id,
+      dificuldade: diffSel,
+      comentario: evalComment.value.trim().slice(0, 280),
+      data: resolvedKey
+    };
+    saveJSON(LD_AVAL_KEY, avaliacoes);
+    renderAvaliacoes();
+    showToast('Avaliação salva');
+    setEvalStatus('Avaliação salva: ' + (cap ? cap.titulo : id) + ' — ' + rotuloDiff(diffSel) + '.', 'ok');
+  });
+
+  function renderAvaliacoes(){
+    const items = Object.keys(avaliacoes).map(id => Object.assign({ id: id }, avaliacoes[id]))
+      .sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
+    const cont = { facil: 0, medio: 0, dificil: 0 };
+    items.forEach(it => { if (cont[it.dificuldade] !== undefined) cont[it.dificuldade]++; });
+    evalSummary.textContent = items.length === 0
+      ? 'Você ainda não avaliou nenhum capítulo. Avalie o primeiro acima.'
+      : 'Você avaliou ' + items.length + ' capítulo(s): ' + cont.facil + ' fácil(eis) · ' + cont.medio + ' médio(s) · ' + cont.dificil + ' difícil(eis).';
+    if (items.length === 0){ evalList.innerHTML = ''; return; }
+    evalList.innerHTML = items.map(it =>
+      '<div class="eval-item" data-eval="' + esc(it.id) + '">' +
+      '<div class="ei-head"><b>' + esc(it.titulo) + '</b>' +
+      '<span class="eval-badge ' + esc(it.dificuldade) + '">' + rotuloDiff(it.dificuldade) + '</span>' +
+      '<span class="ei-meta">' + esc(COURSE_LABELS[it.curso] || it.curso) + ' · ' + esc(it.data) + '</span></div>' +
+      (it.comentario ? '<p class="ei-comment">' + esc(it.comentario) + '</p>' : '') +
+      '<div class="ei-actions"><button type="button" class="mini-link" data-open-chapter="' + esc(it.id) + '" data-open-course="' + esc(it.curso) + '">abrir capítulo →</button>' +
+      '<button type="button" class="mini-link danger" data-del-eval="' + esc(it.id) + '">excluir</button></div>' +
+      '</div>'
+    ).join('');
+  }
+
+  evalList.addEventListener('click', (e) => {
+    const del = e.target.closest ? e.target.closest('[data-del-eval]') : null;
+    if (del){
+      delete avaliacoes[del.dataset.delEval];
+      saveJSON(LD_AVAL_KEY, avaliacoes);
+      renderAvaliacoes();
+      showToast('Avaliação excluída');
+      return;
+    }
+    const open = e.target.closest ? e.target.closest('[data-open-chapter]') : null;
+    if (open){
+      const course = open.dataset.openCourse;
+      const target = open.dataset.openChapter;
+      window.switchCourse(course);
+      const app = document.getElementById('app-' + course);
+      const section = app ? app.querySelector('#' + target) : null;
+      setTimeout(() => { if (section) section.scrollIntoView(); }, 30);
+    }
+  });
+
+  popularCapitulos(null);
+  renderAvaliacoes();
+
+  // =========================================================
+  // ===== DÚVIDAS (Q&A pessoal, só local) ======================
+  // =========================================================
+  const qaInput = root.querySelector('#qaInput');
+  const qaStatus = root.querySelector('#qaStatus');
+  const qaList = root.querySelector('#qaList');
+  let duvidas = loadArr(LD_DUVIDAS_KEY);
+
+  function renderDuvidas(){
+    if (duvidas.length === 0){ qaList.innerHTML = ''; return; }
+    qaList.innerHTML = duvidas.map((d, i) =>
+      '<div class="qa-item"><p>' + esc(d.texto) + '</p>' +
+      '<span class="ei-meta">' + esc(d.data) + '</span> ' +
+      '<button type="button" class="mini-link danger" data-del-duvida="' + i + '">excluir</button></div>'
+    ).join('');
+  }
+
+  root.querySelector('#qaSaveBtn').addEventListener('click', () => {
+    const txt = qaInput.value.trim().slice(0, 280);
+    if (!txt){ qaStatus.textContent = 'Escreva sua dúvida primeiro.'; qaStatus.className = 'ld-status warn'; return; }
+    duvidas.unshift({ texto: txt, data: resolvedKey });
+    saveJSON(LD_DUVIDAS_KEY, duvidas);
+    qaInput.value = '';
+    qaStatus.textContent = 'Dúvida salva neste navegador.';
+    qaStatus.className = 'ld-status ok';
+    renderDuvidas();
+    showToast('Dúvida salva');
+  });
+
+  qaList.addEventListener('click', (e) => {
+    const del = e.target.closest ? e.target.closest('[data-del-duvida]') : null;
+    if (del){
+      duvidas.splice(Number(del.dataset.delDuvida), 1);
+      saveJSON(LD_DUVIDAS_KEY, duvidas);
+      renderDuvidas();
+      showToast('Dúvida excluída');
+    }
+  });
+
+  renderDuvidas();
+
+  // =========================================================
+  // ===== PROGRESSO DAS SEÇÕES + FAVORITOS =====================
+  // =========================================================
+  boxes.forEach(b => b.addEventListener('change', () => { updateProgress(true); saveJSON(LD_PROG_KEY, progress); showToast('Progresso salvo'); }));
+  updateProgress(false);
+
+  function applyFavorites(){
+    root.querySelectorAll('.star[data-star]').forEach(s => s.classList.toggle('on', !!favorites[s.dataset.star]));
+    root.querySelectorAll('.topic-star[data-star-target]').forEach(s => s.classList.toggle('on', !!favorites[s.dataset.starTarget]));
+  }
+  function toggleFavorite(key){
+    favorites[key] = !favorites[key];
+    saveJSON(LD_FAV_KEY, favorites);
+    applyFavorites();
+  }
+  root.querySelectorAll('.star[data-star]').forEach(s => {
+    s.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(s.dataset.star); });
+  });
+  root.querySelectorAll('.topic-star[data-star-target]').forEach(s => {
+    s.addEventListener('click', () => toggleFavorite(s.dataset.starTarget));
+  });
+  applyFavorites();
+
+  let favOnly = false;
+  const searchbox = root.querySelector('#searchbox');
+  const links = root.querySelectorAll('.navlink');
+  function applyNavFilter(){
+    const q = searchbox.value.trim().toLowerCase();
+    links.forEach(l => {
+      const key = l.dataset.target;
+      const passFav = !favOnly || favorites[key];
+      l.classList.toggle('hidden', (q.length > 0 && !l.textContent.toLowerCase().includes(q)) || !passFav);
+    });
+    groups.forEach(g => {
+      const visible = g.querySelectorAll('.navlink:not(.hidden)').length;
+      g.classList.toggle('hidden', visible === 0);
+      if (q.length > 0) g.classList.remove('collapsed');
+    });
+  }
+  searchbox.addEventListener('input', applyNavFilter);
+
+  // ===== Collapsible groups =====
+  groups.forEach(g => {
+    const key = g.dataset.group;
+    if (collapsed[key]) g.classList.add('collapsed');
+    g.querySelector('.navgroup-head').addEventListener('click', () => {
+      g.classList.toggle('collapsed');
+      collapsed[key] = g.classList.contains('collapsed');
+      saveJSON(LD_COLLAPSE_KEY, collapsed);
+    });
+  });
+
+  // ===== Active link / breadcrumb / last visited =====
+  const sections = root.querySelectorAll('section.topic');
+  const crumbGroup = root.querySelector('#crumbGroup');
+  const crumbChap = root.querySelector('#crumbChap');
+  const continueBtn = root.querySelector('#continueBtn');
+  if (typeof IntersectionObserver !== 'undefined'){
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          const id = entry.target.id;
+          links.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+          crumbGroup.textContent = entry.target.dataset.group;
+          crumbChap.textContent = entry.target.dataset.title;
+          saveJSON(LD_LAST_KEY, { id: id, title: entry.target.dataset.title });
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+  }
+  const lastVisited = loadJSON(LD_LAST_KEY);
+  if (lastVisited && lastVisited.id){
+    continueChap.textContent = lastVisited.title;
+    continueBtn.addEventListener('click', () => { window.location.hash = lastVisited.id; });
+  } else {
+    continueBtn.addEventListener('click', () => {
+      const sec = root.querySelector('#licao-dia-hoje');
+      if (sec) sec.scrollIntoView();
+    });
+  }
+
+  // ===== Mobile menu =====
+  const hamburger = root.querySelector('#hamburger');
+  const sidenav = root.querySelector('#sidenav');
+  const overlay = root.querySelector('#overlay');
+  function closeMenu(){ sidenav.classList.remove('open'); overlay.classList.remove('show'); }
+  hamburger.addEventListener('click', () => { sidenav.classList.toggle('open'); overlay.classList.toggle('show'); });
+  overlay.addEventListener('click', closeMenu);
+  links.forEach(l => l.addEventListener('click', closeMenu));
+
+  // ===== Top scroll progress bar =====
+  const scrollbar = root.querySelector('#scrollbar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    scrollbar.style.width = scrolled + '%';
+  });
+
+  // expõe os executores deste app para o despachante global (botões onclick="runCode(this)")
+  (window.__courseRunners = window.__courseRunners || {})['licao-dia'] = {
+    run: function(btn){
+      const block = btn.closest('.codeblock');
+      const out = block && block.parentElement ? block.parentElement.querySelector('.out') : null;
+      if (out) out.classList.add('shown');
+      showToast('Saída revelada — confira com a sua previsão');
+    },
+    copy: copyCode
+  };
+
+})();
+} catch(e) { console.error('Erro ao iniciar lição do dia:', e); }
+
+
+  // ===================== DESPACHANTE GLOBAL: runCode / copyCode =====================
+  // Os botões usam onclick="runCode(this)" (escopo global), mas cada curso
+  // define seu runCode/copyCode dentro do próprio IIFE — sem isto, o clique
+  // quebra com "runCode is not defined". O despachante descobre o curso
+  // pelo app (.course-app) do botão e chama o executor daquele curso.
+  window.runCode = function(btn){
+    const app = btn && btn.closest ? btn.closest('.course-app') : null;
+    const key = app && app.dataset ? app.dataset.course : null;
+    const runners = window.__courseRunners || {};
+    if (key && runners[key] && typeof runners[key].run === 'function'){
+      return runners[key].run(btn);
+    }
+    console.error('Nenhum executor de código registrado para o curso:', key);
+  };
+  window.copyCode = function(btn){
+    const app = btn && btn.closest ? btn.closest('.course-app') : null;
+    const key = app && app.dataset ? app.dataset.course : null;
+    const runners = window.__courseRunners || {};
+    if (key && runners[key] && typeof runners[key].copy === 'function'){
+      return runners[key].copy(btn);
+    }
+    console.error('Nenhum executor de cópia registrado para o curso:', key);
+  };
 </script>
 </body>
 </html>
