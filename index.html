@@ -15,17 +15,24 @@
 <!-- Etapa 3 — navegação da plataforma: Início, Cursos e "Como funciona?"
      antes dos botões de curso. As visões são rotas (#/inicio, #/cursos,
      #/como-funciona) renderizadas por js/home.js no mesmo shell/motor. -->
-<div class="course-switcher"><nav class="cs-inner" aria-label="Navegação principal"><span class="cs-label">cursos:</span><button class="cs-item active" data-course-btn="inicio" type="button">🏠 Início</button><button class="cs-item" data-course-btn="cursos" type="button">📚 Cursos</button><button class="cs-item" data-course-btn="progresso" type="button">📊 Progresso</button><button class="cs-item" data-course-btn="como-funciona" type="button">❓ Como funciona?</button><span class="cs-sep" aria-hidden="true"></span><button class="cs-item" data-course-btn="python" type="button">🐍 Python</button><button class="cs-item" data-course-btn="html" type="button">&lt;/&gt; HTML</button><button class="cs-item" data-course-btn="css" type="button">{ } CSS</button><button class="cs-item" data-course-btn="js" type="button">⚡ JavaScript</button><button class="cs-item" data-course-btn="java" type="button">☕ Java</button><button class="cs-item" data-course-btn="snake" type="button">🐍 Curso Snake</button><button class="cs-item" data-course-btn="licao-dia" type="button">📅 Lição do Dia</button></nav></div>
-<div class="mig-banner" id="migBanner" hidden></div>
-<div class="course-app active" data-course="python" id="app">
-<div class="scrollbar" id="scrollbar"></div>
+<!-- Remodelação 21/12/2026 — topbar ANTES do switcher: no celular, o switcher
+     é sticky com top: 52px (Correção F) e o topbar é sticky com top: 0. Com o
+     topbar depois do switcher no DOM, em scroll 0 o switcher era empurrado
+     para y=52 e cobria o topbar (o botão do menu ficava não-clicável até
+     rolar a página — bug pré-existente, confirmado no backup pré-remodelação).
+     Com o topbar primeiro, a ordem natural já é topbar (0–52px) + switcher
+     (52px, igual ao piso do sticky): certo parado e certo rolando. -->
 <div class="topbar">
-<span class="tmark" id="tmark">&gt;&gt;&gt; curso_python</span>
+<span class="tmark" id="tmark">meus cursos</span>
 <div class="tbtns">
 <button aria-label="Buscar" class="iconbtn" id="paletteBtnMobile">⌕</button>
 <button aria-label="Abrir menu" class="iconbtn" id="hamburger">☰</button>
 </div>
 </div>
+<div class="course-switcher"><nav class="cs-inner" aria-label="Navegação principal"><span class="cs-label">cursos:</span><button class="cs-item active" data-course-btn="inicio" type="button">🏠 Início</button><button class="cs-item" data-course-btn="cursos" type="button">📚 Cursos</button><button class="cs-item" data-course-btn="progresso" type="button">📊 Progresso</button><button class="cs-item" data-course-btn="como-funciona" type="button">❓ Como funciona?</button><span class="cs-sep" aria-hidden="true"></span><button class="cs-item" data-course-btn="python" type="button">🐍 Python</button><button class="cs-item" data-course-btn="html" type="button">&lt;/&gt; HTML</button><button class="cs-item" data-course-btn="css" type="button">{ } CSS</button><button class="cs-item" data-course-btn="js" type="button">⚡ JavaScript</button><button class="cs-item" data-course-btn="java" type="button">☕ Java</button><button class="cs-item" data-course-btn="snake" type="button">🐍 Curso Snake</button><button class="cs-item" data-course-btn="licao-dia" type="button">📅 Lição do Dia</button></nav></div>
+<div class="mig-banner" id="migBanner" hidden></div>
+<div class="course-app active" data-course="python" id="app">
+<div class="scrollbar" id="scrollbar"></div>
 <div class="overlay" id="overlay"></div>
 <div class="shell">
 <nav class="side" id="sidenav" aria-label="Navegação do curso">
@@ -45,7 +52,7 @@
 <div class="ring-pct" id="ringPct">0%</div>
 </div>
 <div class="brand">
-<span class="mark" id="brandMark">&gt;&gt;&gt; import aprendizado</span>
+<span class="mark" id="brandMark">aprender programando</span>
 <h1 id="brandTitle">Curso de Python</h1>
 <p id="brandSub">18 capítulos · do zero ao projeto</p>
 </div>
@@ -92,7 +99,7 @@
 <div class="palette-overlay" id="paletteOverlay">
 <div class="palette">
 <div class="palette-input-row">
-<span class="palette-prompt">&gt;&gt;&gt;</span>
+<span class="palette-prompt">⌕</span>
 <input autocomplete="off" class="palette-input" id="paletteInput" placeholder="Digite o nome de um capítulo... (busca em todos os cursos)" type="text"/>
 <span class="palette-esc">esc</span>
 </div>
@@ -104,12 +111,12 @@
 <div class="modal-box">
 <div class="modal-termbar">
 <span class="modal-dots"><span></span><span></span><span></span></span>
-<span class="modal-path">conquistas.py</span>
+<span class="modal-path">conquistas</span>
 <button class="modal-close" id="achModalClose">✕</button>
 </div>
 <div class="modal-body">
 <h3>🏆 Conquistas</h3>
-<p class="modal-sub" id="achModalSub">&gt;&gt;&gt; 0 de 0 desbloqueadas</p>
+<p class="modal-sub" id="achModalSub">0 de 0 desbloqueadas</p>
 <div class="ach-list" id="achGrid"></div>
 </div>
 </div>
@@ -118,12 +125,12 @@
 <div class="modal-box">
 <div class="modal-termbar">
 <span class="modal-dots"><span></span><span></span><span></span></span>
-<span class="modal-path">estatisticas.py</span>
+<span class="modal-path">estatísticas</span>
 <button class="modal-close" id="statsModalClose">✕</button>
 </div>
 <div class="modal-body">
 <h3>📊 Estatísticas</h3>
-<p class="modal-sub">&gt;&gt;&gt; desempenho.resumo()</p>
+<p class="modal-sub">Resumo do seu desempenho</p>
 <div class="cert-banner" id="certBanner" hidden>
 <span>🎓 Você concluiu os capítulos! Seu certificado está pronto.</span>
 <button id="certOpenBtn">Ver certificado</button>
@@ -136,12 +143,12 @@
 <div class="modal-box">
 <div class="modal-termbar">
 <span class="modal-dots"><span></span><span></span><span></span></span>
-<span class="modal-path">certificado.py</span>
+<span class="modal-path">certificado</span>
 <button class="modal-close" id="certModalClose">✕</button>
 </div>
 <div class="modal-body cert-wrap">
 <div class="cert-frame">
-<span class="cert-eyebrow">&gt;&gt;&gt; import aprendizado</span>
+<span class="cert-eyebrow">meus cursos</span>
 <h3 class="cert-title">Certificado de Conclusão</h3>
 <p class="cert-sub" id="certSub">Curso de Python — 18 capítulos, do zero ao projeto</p>
 <div class="cert-name" id="certName" contenteditable="true" spellcheck="false">Seu nome aqui</div>

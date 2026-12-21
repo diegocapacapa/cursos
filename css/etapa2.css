@@ -1,8 +1,9 @@
 /* css/etapa2.css — Acréscimos da Etapa 2 (arquivo separado de propósito:
    tools/extract.py regenera css/style.css a partir da base v52, então
-   nada da Etapa 2 pode morar lá). Não altera o visual v52. */
-.mig-banner{ margin: 10px 16px 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--yellow); border-radius: var(--radius); background: var(--panel); font-size: 13px; color: var(--text); }
-.mig-banner b{ color: var(--yellow); }
+   nada da Etapa 2 pode morar lá). Não altera o visual v52.
+   Remodelação 21/12/2026: amarelo de texto virou âmbar escuro (AA sobre claro). */
+.mig-banner{ margin: 10px 16px 0; padding: 10px 14px; border: 1px solid var(--line); border-left: 3px solid var(--yellow); border-radius: var(--radius-sm); background: var(--panel); font-size: 13px; color: var(--text); }
+.mig-banner b{ color: var(--amber-dark); }
 .mig-banner button{ margin-left: 10px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 3px; padding: 3px 9px; cursor: pointer; font-size: 12px; }
 .backup-row{ display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
 .backup-row .qbtn{ flex: 1; text-align: center; font-size: 11.5px; }
@@ -10,5 +11,5 @@
 .dash-global b{ color: var(--text); }
 .quiz .opt.answered-correct{ border-color: var(--green); }
 .quiz .opt:disabled{ cursor: default; opacity: .85; }
-.ld-status.warn{ color: var(--yellow); }
+.ld-status.warn{ color: var(--amber-dark); }
 .ld-status.ok{ color: var(--green); }

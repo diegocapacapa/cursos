@@ -1,15 +1,17 @@
 /* css/etapa5.css — Etapa 5: executores e minigames.
-   Arquivo separado como etapa2.css/etapa3.css — o extrator regenera style.css. */
+   Arquivo separado como etapa2.css/etapa3.css — o extrator regenera style.css.
+   Remodelação 21/12/2026: o bloco de código do minigame usa o fundo escuro
+   índigo dos demais blocos de código, com texto claro. */
 
 /* --- Minigames orientados a dados (data/minigames.js) --- */
 .minigame .mg-code{
-  background: #0b0d12;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  background: var(--code-bg);
+  border: 1px solid #2a2e52;
+  border-radius: var(--radius-sm);
   padding: 12px 14px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 13px;
-  color: var(--text);
+  color: var(--code-text);
   white-space: pre-wrap;
   word-break: break-word;
   margin: 0 0 14px 0;
@@ -46,8 +48,8 @@
 }
 
 /* --- Editor: botão "restaurar" usa o mesmo estilo dos demais .cb-btn --- */
-.cb-btn.restore{ color: var(--muted); }
-.cb-btn.restore:hover{ border-color: var(--muted); }
+.cb-btn.restore{ color: var(--code-muted); }
+.cb-btn.restore:hover{ border-color: var(--code-muted); }
 
 @media (prefers-reduced-motion: reduce){
   .minigame .mg-opt{ transition: none; }

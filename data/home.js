@@ -12,7 +12,7 @@
     version: 3,
     platform: {
       name: 'Meus Cursos',
-      tagline: '>>> import aprendizado',
+      tagline: 'Aprender programando, na prática',
       intro: 'Guias interativos gratuitos, em português, para aprender programação do zero: leia um capítulo curto, execute o exemplo, responda o quiz e marque como concluído. Sem conta, sem instalação — seu progresso fica salvo neste navegador.',
       ctaBeginner: 'Nunca programei? Comece aqui',
       ctaBeginnerHref: '#/snake/snake-licao-0',

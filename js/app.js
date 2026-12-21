@@ -115,7 +115,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     S.writeStr(store, S.K.tema, theme);
     const b = $('#themeBtn');
-    if (b) b.textContent = theme === 'light' ? '🌞 tema' : '🌓 tema';
+    if (b) b.textContent = theme === 'light' ? '🌙 escuro' : '☀️ claro';
   }
   function applyFont() {
     let idx = parseInt(S.readStr(store, S.K.fonte, '2'), 10);
@@ -626,7 +626,7 @@
         '<span class="ach-text"><span class="ach-name">' + a.name + '</span>' +
         '<span class="ach-desc">' + a.desc + '</span></span></div>';
     }).join('');
-    $('#achModalSub').textContent = '>>> ' + g.unlocked.length + ' de ' + ACH_DEFS.length + ' desbloqueadas';
+    $('#achModalSub').textContent = g.unlocked.length + ' de ' + ACH_DEFS.length + ' desbloqueadas';
   }
   function renderStats(course) {
     const st = statsFor(course);
@@ -867,8 +867,8 @@
       try { report = S.migrate(store, idMap); migratedNow = true; }
       catch (e) { console.error('Migração falhou:', e); report = { legacyKeysFound: [], warnings: ['Migração falhou: ' + (e.message || e)], validated: false }; }
     }
-    // Tema/fonte globais
-    applyTheme(S.readStr(store, S.K.tema, 'dark'));
+    // Tema/fonte globais (remodelação 21/12/2026: o tema padrão passou a ser o claro)
+    applyTheme(S.readStr(store, S.K.tema, 'light'));
     applyFont();
     xp = S.readJSON(store, S.K.xp, S.defaultXp());
 
@@ -895,7 +895,7 @@
     });
     // Tema/fonte
     $('#themeBtn').addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
       applyTheme(cur === 'dark' ? 'light' : 'dark');
     });
     $('#fontDecBtn').addEventListener('click', () => {

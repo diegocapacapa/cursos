@@ -138,9 +138,9 @@
         if (!isNaN(n) && n >= 0 && n <= 6) { fonteIdx = n; fonteFonte = c; }
       }
     });
-    writeStr(store, K.tema, tema || 'dark');
+    writeStr(store, K.tema, tema || 'light');
     writeStr(store, K.fonte, fonteIdx == null ? 2 : fonteIdx);
-    report.counts.tema = { valor: tema || 'dark', origem: temaFonte || 'padrao' };
+    report.counts.tema = { valor: tema || 'light', origem: temaFonte || 'padrao' };
     report.counts.fonte = { valor: fonteIdx == null ? 2 : fonteIdx, origem: fonteFonte || 'padrao' };
 
     // --- XP global + detalhe por curso. chaptersDone NÃO é migrado como

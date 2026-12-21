@@ -509,10 +509,10 @@
       const brandTitle = document.getElementById('brandTitle');
       const brandSub = document.getElementById('brandSub');
       const tmark = document.getElementById('tmark');
-      if (brandMark) brandMark.textContent = '>>> import aprendizado';
+      if (brandMark) brandMark.textContent = 'aprender programando';
       if (brandTitle) brandTitle.textContent = 'Meus Cursos';
       if (brandSub) brandSub.textContent = 'Aprenda programação do zero';
-      if (tmark) tmark.textContent = '>>> meus_cursos';
+      if (tmark) tmark.textContent = 'meus cursos';
       const sb = document.getElementById('searchbox');
       if (sb) sb.placeholder = 'Filtrar navegação e cursos...';
       const favBtn = document.getElementById('favBtn');
@@ -544,7 +544,7 @@
       ['sequencia_licao_do_dia', ctx.ld.streak + 'd'],
       ['xp_aprendizado', ctx.ld.xp + ' XP'],
     ];
-    grid.innerHTML = '<div class="to-prompt">&gt;&gt;&gt; {</div>' +
+    grid.innerHTML = '<div class="to-prompt">{</div>' +
       rows.map(([k, v]) => '<div class="to-line">&nbsp;&nbsp;<span class="to-key">"' + k + '":</span> <span class="to-val">' + esc(v) + '</span></div>').join('') +
       '<div class="to-prompt">}</div>' +
       '<p style="margin-top:14px;color:var(--muted);font-size:13px">Estatísticas de toda a plataforma. Para ver as de um curso (e o certificado), abra o curso e use o botão "estatísticas" no menu.</p>';
@@ -567,7 +567,7 @@
       '<span class="ach-text"><span class="ach-name">' + esc(c.label) + '</span>' +
       '<span class="ach-desc">' + c.unlocked + ' de 12 conquistas desbloqueadas · ' + c.done + '/' + c.total + ' capítulos</span></span>' +
       '<a class="mini-link" href="#/' + c.key + '" data-close-ach="1">abrir curso →</a></div>').join('');
-    if (sub) sub.textContent = '>>> ' + total + ' conquistas desbloqueadas em todos os cursos (de 72 no total)';
+    if (sub) sub.textContent = total + ' conquistas desbloqueadas em todos os cursos (de 72 no total)';
     list.querySelectorAll('[data-close-ach]').forEach((a) => {
       a.addEventListener('click', () => { const m = document.getElementById('achModal'); if (m) m.classList.remove('show'); });
     });
