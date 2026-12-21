@@ -1,0 +1,21 @@
+/* css/etapa6.css — Etapa 6: correções encontradas nos testes finais.
+   Arquivo separado como css/etapa2.css/css/etapa3.css/css/etapa5.css —
+   o extrator (tools/extract.py) regenera css/style.css, então nada aqui
+   pode morar lá. */
+
+/* --- Bug 1 (grave): página em branco ao abrir #/python direto ---
+   (a correção do JS está em js/app.js — activeCourse começa null).
+   Nada de CSS aqui. */
+
+/* --- Bug 2: overflow horizontal no celular (390px) ---
+   Causa: o `main` é um item do grid `.shell` e, por padrão, um item de
+   grid tem `min-width: auto` — ele não encolhe abaixo do min-content do
+   conteúdo. O `.codeblock` (barra `.cb-top` com título + 3 botões sem
+   quebra) tinha min-content de ~482px, e o `main` esticava para 526px
+   numa viewport de 390px. Correção em duas partes: */
+main{ min-width: 0; } /* o item do grid pode encolher; o conteúdo rola dentro */
+.codeblock .cb-top{ flex-wrap: wrap; row-gap: 6px; }
+.codeblock .cb-actions{ flex-wrap: wrap; }
+/* O `pre` do código já tem overflow-x: auto (linhas longas rolam dentro
+   do bloco), e a matriz do "Como funciona?" já vive em .mx-scroll com
+   overflow-x: auto — com o min-width: 0 do main, ambos ficam contidos. */

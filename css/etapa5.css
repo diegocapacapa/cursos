@@ -1,0 +1,54 @@
+/* css/etapa5.css — Etapa 5: executores e minigames.
+   Arquivo separado como etapa2.css/etapa3.css — o extrator regenera style.css. */
+
+/* --- Minigames orientados a dados (data/minigames.js) --- */
+.minigame .mg-code{
+  background: #0b0d12;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0 0 14px 0;
+  line-height: 1.6;
+}
+.minigame .mg-opt code{
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+.minigame .mg-opt.wrong code{ color: inherit; }
+.mg-retry{
+  margin-top: 12px;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+}
+.mg-retry:hover{ border-color: var(--blue-bright); color: var(--blue-bright); }
+
+/* --- Certificado: aviso de que é informal e local --- */
+.cert-note{
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- Editor: botão "restaurar" usa o mesmo estilo dos demais .cb-btn --- */
+.cb-btn.restore{ color: var(--muted); }
+.cb-btn.restore:hover{ border-color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce){
+  .minigame .mg-opt{ transition: none; }
+}
