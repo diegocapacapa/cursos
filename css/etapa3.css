@@ -13,6 +13,11 @@
 
 /* ===== estrutura das novas páginas ===== */
 .home-wrap{ max-width: 880px; padding: 0 0 60px 0; }
+/* Telas largas (correção 21/12/2026, captura do Diego): igual ao main — sem
+   isso a home continuaria travada em 880px com o vazio à direita. */
+@media (min-width: 1400px){
+  .home-wrap{ max-width: min(1480px, calc(100vw - var(--sidew) - 120px)); }
+}
 .home-wrap a:focus-visible, .home-wrap button:focus-visible{ outline: 2px solid var(--blue-bright); outline-offset: 2px; }
 .home-section{ padding: 44px 56px 0 56px; }
 .home-section h2{ font-size: 25px; margin-bottom: 6px; }

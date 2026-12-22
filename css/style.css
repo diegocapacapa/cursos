@@ -230,6 +230,15 @@
 
   main{ padding: 0; max-width: 880px; min-width: 0; }
 
+  /* Telas largas (correção 21/12/2026, captura do Diego): o conteúdo era
+     travado em 880px e sobrava um vazio enorme à direita — em 1920px eram
+     740px vazios ao lado do herói. A partir de 1400px o limite cresce com a
+     tela, mantendo 120px de respiro à direita; os textos continuam com
+     max-width próprio (660px), então a leitura não fica larga demais. */
+  @media (min-width: 1400px){
+    main{ max-width: min(1480px, calc(100vw - var(--sidew) - 120px)); }
+  }
+
   /* Breadcrumb */
   .crumbbar{
     position: sticky; top: 0; z-index: 20; height: var(--crumbh); background: rgba(247,246,243,0.92);
@@ -278,7 +287,7 @@
   .progress-bar{ height: 8px; background: var(--panel-3); border-radius: 4px; overflow: hidden; }
   .progress-fill{ height: 100%; background: linear-gradient(90deg, var(--blue), var(--yellow)); width: 0%; transition: width .4s ease; }
   .progress-label{ font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); margin-top: 8px; display:flex; justify-content:space-between; align-items:center; gap: 10px;}
-  .progress-label .reset{ background:#fff; border:1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 3px 9px; cursor: pointer; font-family:'JetBrains Mono', monospace; font-size: 11px;}
+  .progress-label .reset{ background: var(--panel-2); border:1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 3px 9px; cursor: pointer; font-family:'JetBrains Mono', monospace; font-size: 11px;}
   .progress-label .reset:hover{ color: var(--red); border-color: var(--red); }
 
   section.topic{ padding: 50px 56px; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--crumbh) + 16px); }
@@ -440,6 +449,8 @@
   html[data-theme="dark"] .hero{ background: linear-gradient(180deg, rgba(129,140,248,0.10), transparent 65%); }
   html[data-theme="dark"] .crumbbar{ background: rgba(18,20,43,0.92); }
   html[data-theme="dark"] .navlink.active{ color: #e0e7ff; background: #262a52; }
+  html[data-theme="dark"] .qbtn.active{ background: #262a52; }
+  html[data-theme="dark"] .continue-btn:hover{ background: #262a52; }
   html[data-theme="dark"] .qbtn:hover{ background: var(--panel-2); }
   html[data-theme="dark"] .searchbox:focus{ background: var(--panel-2); }
   html[data-theme="dark"] .hero .paletteopen{ background: var(--panel-2); }
@@ -577,8 +588,7 @@
       mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
     }
   }
-  .cs-label{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-right:4px; }
-  .cs-item{ font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:5px 9px; border-radius: 999px; color:var(--muted); text-decoration:none; border:1px solid transparent; display:inline-flex; align-items:center; gap:5px; }
+  .cs-item{ font-family:'JetBrains Mono',monospace; font-size:12.5px; padding:5px 9px; border-radius: 999px; color:var(--muted); text-decoration:none; border:1px solid transparent; background: var(--panel-2); display:inline-flex; align-items:center; gap:5px; }
   .cs-item:hover{ color:var(--text); border-color: var(--line); background: var(--panel-2); }
   .cs-item.active{ color:#fff; background: linear-gradient(120deg, var(--blue-bright), var(--accent-2)); font-weight:600; box-shadow: 0 4px 12px -4px rgba(79,70,229,0.5); }
   .cs-item.cs-soon{ opacity:.5; cursor:default; }
@@ -699,5 +709,6 @@
   html[data-theme="dark"] .quiz .opt.correct::before{ color: #12142b; }
   html[data-theme="dark"] .quiz .opt.wrong::before{ color: #12142b; }
   html[data-theme="dark"] .minigame .mg-opt.correct::before{ color: #12142b; }
+  html[data-theme="dark"] .minigame .mg-opt::before{ background: var(--panel-3); }
   html[data-theme="dark"] .minigame .mg-opt.wrong::before{ color: #12142b; }
   html[data-theme="dark"] .minigame .mg-opt.picked::before{ color: #fff; }
